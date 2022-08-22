@@ -1,0 +1,243 @@
+<ion-content>
+  <div class="crear-order">
+
+    <p class="logo"><img src="/assets/images/logo.png"></p>
+    <h1>CREATE ORDER</h1>
+    <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+    <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+      <div class="forminner">
+        <h3>SENDER DETAILS</h3>
+
+        <ion-item>
+          <ion-label position="floating">Full Name *</ion-label>
+          <ion-input formControlName="sender_name"></ion-input>
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.sender_name">
+            <div class="error-message" *ngIf="validationsForm.get('sender_name').hasError(validation.type) &&
+              (validationsForm.get('sender_name').dirty ||
+              validationsForm.get('sender_name').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+        <!-- <input type="text" placeholder="Full Name *" class="form-control" formControlName="sender_name"> -->
+
+
+        <!-- <input type="text" placeholder="Contact Number *" class="form-control" formControlName="sender_contact_no"> -->
+
+        <ion-item>
+          <ion-label position="floating">Contact Number *</ion-label>
+          <ion-input (click)="selectNumber($event)" type="number" formControlName="sender_contact_no"></ion-input>
+
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.sender_contact_no">
+            <div class="error-message" *ngIf="validationsForm.get('sender_contact_no').hasError(validation.type) &&
+              (validationsForm.get('sender_contact_no').dirty ||
+              validationsForm.get('sender_contact_no').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+        <ion-item>
+          <ion-label>Collecting Branch *</ion-label>
+          <ion-select id="branch" (ionChange)="updateOpt($event,'branch')" name="recipient_agent_id" class="branch"
+            formControlName="recipient_branch_id" value="{{ validationsForm.get('recipient_branch_id') }}">
+
+            <ion-select-option *ngFor="let branch of branchList; let i = index" value="{{ branch.id }}">
+              {{ branch.name }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.recipient_branch_id">
+            <div class="error-message" *ngIf="validationsForm.get('recipient_branch_id').hasError(validation.type) &&
+              (validationsForm.get('recipient_branch_id').dirty ||
+              validationsForm.get('recipient_branch_id').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+        <ion-item>
+          <ion-label>Collecting Agent *</ion-label>
+          <ion-select (ionChange)="updateOpt($event,'agent')" name="recipient_agent_id"
+            formControlName="recipient_agent_id">
+
+            <ion-select-option *ngFor="let agent of agentList; let i = index" value="{{ agent.id }}">
+              {{ agent.first_name }} {{ agent.last_name }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.recipient_agent_id">
+            <div class="error-message" *ngIf="validationsForm.get('recipient_agent_id').hasError(validation.type) &&
+              (validationsForm.get('recipient_agent_id').dirty ||
+              validationsForm.get('recipient_agent_id').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+        <ion-item>
+          <ion-list-header>
+            <ion-label>Sending Currency</ion-label>
+          </ion-list-header>
+
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="sending_currency" id="ZAR" value="zar"
+              formControlName="sending_currency" (change)="changeSendingCurrency($event)">
+
+            <label class="form-check-label" for="sending_currency_zar">ZAR</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" formControlName="sending_currency" name="sending_currency"
+              id="sending_currency_usd" value="usd" (change)="changeSendingCurrency($event)">
+            <label class="form-check-label" for="sending_currency_usd">USD</label>
+          </div>
+        </ion-item>
+
+
+        <ion-item>
+          <ion-label position="floating">Commission Percentage * </ion-label>
+          <ion-input type="text" formControlName="commission_percentage"
+            (change)="keypressInput($event,'commission_percentage')"></ion-input>
+        </ion-item>
+
+
+
+        <ion-item>
+          <ion-label position="floating">Sending Amount *</ion-label>
+          <ion-input (click)="select($event)" type="number" formControlName="price_to_send"
+            (keypress)="keypressInput($event,'price_to_send')" (keydown)="keypressInput($event,'price_to_send')"
+            (keyup)="keypressInput($event,'price_to_send')" (change)="keypressInput($event,'price_to_send')">
+          </ion-input>
+        </ion-item>
+
+
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.price_to_send">
+            <div class="error-message" *ngIf="validationsForm.get('price_to_send').hasError(validation.type) &&
+              (validationsForm.get('price_to_send').dirty ||
+              validationsForm.get('price_to_send').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+        <ion-item>
+          <ion-list-header>
+            <ion-label>Receiving Currency</ion-label>
+          </ion-list-header>
+
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="receiving_currency" id="receiving_currency_zar"
+              value="zar" formControlName="receiving_currency" (change)="changeReceivingCurrency($event)">
+
+            <label class="form-check-label" for="receiving_currency_zar">ZAR</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" formControlName="receiving_currency" name="receiving_currency"
+              id="receiving_currency_usd" value="usd" (change)="changeReceivingCurrency($event)">
+            <label class="form-check-label" for="receiving_currency_usd">USD</label>
+          </div>
+        </ion-item>
+
+        <div class="amountfield">
+          <div class="amountfieldinner">
+            <ion-input type="hidden" formControlName="receivable_amount"
+              (change)="keypressInput($event,'receivable_amount')" [readonly]="true"></ion-input>
+
+          </div>
+        </div>
+      </div>
+      <div class="amount_preview">
+        <h6>Sending Amount: <span>{{ (validationsForm.get('sending_currency').value).toUpperCase() }}
+            {{ validationsForm.get('price_to_send').value }} </span></h6>
+        <h6>Commission : <span>{{ validationsForm.get('commission_percentage').value  }} %</span></h6>
+        <h6>Receivable Amount: <span>{{ (validationsForm.get('receiving_currency').value).toUpperCase() }}
+            {{ validationsForm.get('receivable_amount').value }}</span></h6>
+      </div>
+      <div class="forminner">
+        <h3>RECIPIENT DETAILS</h3>
+        <!-- <input type="text" placeholder="Full Name *" class="form-control" formControlName="recipient_name"> -->
+        <ion-item>
+          <ion-label position="floating">Full Name *</ion-label>
+          <ion-input formControlName="recipient_name"></ion-input>
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.recipient_name">
+            <div class="error-message" *ngIf="validationsForm.get('recipient_name').hasError(validation.type) &&
+              (validationsForm.get('recipient_name').dirty ||
+              validationsForm.get('recipient_name').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+        <!-- <input type="text" placeholder="Contact No *" class="form-control" formControlName="recipient_contact_no"> -->
+        <ion-item>
+          <ion-label position="floating">Contact No *</ion-label>
+          <ion-input type="number" formControlName="recipient_contact_no"></ion-input>
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.recipient_contact_no">
+            <div class="error-message" *ngIf="validationsForm.get('recipient_contact_no').hasError(validation.type) &&
+              (validationsForm.get('recipient_contact_no').dirty ||
+              validationsForm.get('recipient_contact_no').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+        <!-- <input type="text" placeholder="ID/Passport No " class="form-control" formControlName="recipient_passport"> -->
+
+        <ion-item>
+          <ion-label position="floating">ID/Passport No. *</ion-label>
+          <ion-input formControlName="recipient_passport"></ion-input>
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.recipient_passport">
+            <div class="error-message" *ngIf="validationsForm.get('recipient_passport').hasError(validation.type) &&
+              (validationsForm.get('recipient_passport').dirty ||
+              validationsForm.get('recipient_passport').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+      </div>
+
+      <button type="submit" class="loginbutton" class="submitbut" [disabled]="!validationsForm.valid">Review
+        Order</button>
+
+      <!-- <input type="submit" value="Review Order {{ validationsForm.valid }}" class="submitbut"
+        [disabled]="!validationsForm.valid"> -->
+    </form>
+
+
+  </div>
+
+</ion-content>

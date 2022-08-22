@@ -1,0 +1,65 @@
+<ion-content>
+
+  <div id="container">
+
+    <div id="body">
+      <div class="logininner">
+        <div class="loginlogo"><img src="/assets/images/logo.png"></div>
+        <h1>DASHBOARD</h1>
+        <div class="log-out" (click)="logout()">
+          <i class="fa fa-sign-out" aria-hidden="true"></i>
+          <!-- <ion-icon name="log-in"></ion-icon> -->
+        </div>
+
+        <div class="dashbox">
+          <ul>
+            <li (click)="paymentUrl('payments/disbursed-payment')">
+              <a>
+                <p><img src="/assets/images/icon1.jpg"></p>Cash Balance<span>ZAR {{ dashboardData.cash_balance }}</span>
+              </a>
+            </li>
+            <li (click)="paymentUrl('payments/disbursed-payment')"><a>
+                <p><img src="/assets/images/icon2.jpg"></p>Cash Out<span>ZAR {{ dashboardData.cash_out }}</span>
+              </a></li>
+            <li (click)="paymentUrl('payments/received-payment')"> <a>
+                <p><img src="/assets/images/icon3.jpg"></p>Cash In<span>ZAR {{ dashboardData.cash_in }}</span>
+              </a></li>
+            <li><a>
+                <p><img src="/assets/images/icon4.jpg"></p>Customer<span>{{ customerCount }}</span>
+              </a></li>
+
+
+
+            <li (click)="paymentUrl('fund-transfer')">
+              <a>
+                <p><img src="/assets/images/icon1.jpg"></p>Fund Transfer
+              </a>
+            </li>
+            <li (click)="paymentUrl('payments/disbursed-payment')"><a>
+                <p><img src="/assets/images/icon2.jpg"></p>List All Funds
+              </a></li>
+            <li (click)="paymentUrl('payments/received-payment')"> <a>
+                <p><img src="/assets/images/icon3.jpg"></p>View All Send
+              </a></li>
+            <li><a>
+                <p><img src="/assets/images/icon4.jpg"></p>View All Received
+              </a></li>
+
+
+
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <ion-footer collapse="fade">
+    <div id="footer">
+      <ul>
+        <li><a (click)="dashboardRedirection('create-order')">Create order</a></li>
+        <li><a (click)="dashboardRedirection('receiver-information')">Make Payout</a></li>
+      </ul>
+    </div>
+  </ion-footer>
+</ion-content>

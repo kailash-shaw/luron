@@ -1,0 +1,277 @@
+import { Component, OnInit } from '@angular/core';
+
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+
+
+import { ApiService } from '../services/api.service';
+import { HelperService } from '../services/helper.service';
+
+
+
+
+
+@Component({
+  selector: 'app-create-order',
+  templateUrl: './create-order.page.html',
+  styleUrls: ['./create-order.page.scss'],
+})
+export class CreateOrderPage implements OnInit {
+ res: any;
+  keepLogin = true;
+  loginErr = {
+    errStatus: false,
+    msg: ''
+  };
+ apiUrl = 'agent/create-order';
+ branchListUrl='branches';
+ settingUrl='settings';
+ agentListUrl='agents';
+ branchList: any= [];
+ setting: any= [];
+ agentList: any= [];
+ validationsForm: FormGroup;
+receivableAmount: any=0;
+priceToSend: any=0;
+commissionPercentage: any=0;
+platformCommission: any=0;
+
+oldFormData: any;
+branch: any;
+agent: any;
+branch_id: any;
+agent_id: any;
+
+
+  constructor(
+
+    public api: ApiService,
+    private helperService: HelperService,
+    public formBuilder: FormBuilder,
+    private router: Router,
+    public route: ActivatedRoute
+  ) { }
+
+ validationMessages = this.helperService.validationMessage();
+
+
+  async ngOnInit() {
+    this.oldFormData=localStorage.getItem('orderData')?JSON.parse(localStorage.getItem('orderData')):[];
+    await this.load();
+    await this.getBranchList();
+    // await this.getAgentList();
+    await this.getSetting();
+
+    this.branch=localStorage.getItem('branch')?localStorage.getItem('branch'):'';
+    this.agent=localStorage.getItem('agent')?localStorage.getItem('agent'):'';
+    this.branch_id=localStorage.getItem('branch_id')?localStorage.getItem('branch_id'):'';
+    this.agent_id=localStorage.getItem('agent_id')?localStorage.getItem('agent_id'):'';
+  }
+
+  async load() {
+    this.validationsForm = this.formBuilder.group({
+      sender_name: new FormControl(
+        this.oldFormData.sender_name?this.oldFormData.sender_name:'',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      sender_contact_no: new FormControl(
+        this.oldFormData.sender_contact_no?this.oldFormData.sender_contact_no:'',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+
+      receiving_currency: new FormControl(
+        this.oldFormData.receiving_currency?this.oldFormData.receiving_currency:'zar',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      sending_currency: new FormControl(
+        this.oldFormData.sending_currency?this.oldFormData.sending_currency:'zar',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      price_to_send: new FormControl(
+        this.oldFormData.price_to_send?this.oldFormData.price_to_send:this.priceToSend,
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      commission_percentage: new FormControl(
+        this.oldFormData.commission_percentage?this.oldFormData.commission_percentage:6,
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      receivable_amount: new FormControl(
+        this.oldFormData.receivable_amount?this.oldFormData.receivable_amount:this.receivableAmount,
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      recipient_name: new FormControl(
+        this.oldFormData.recipient_name?this.oldFormData.recipient_name:'',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      recipient_contact_no: new FormControl(
+        this.oldFormData.recipient_contact_no?this.oldFormData.recipient_contact_no:'',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      recipient_passport: new FormControl(
+        this.oldFormData.recipient_passport?this.oldFormData.recipient_passport:'',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+      recipient_branch_id: new FormControl(
+        this.oldFormData.recipient_branch_id?this.oldFormData.recipient_branch_id:'',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+
+
+      recipient_agent_id: new FormControl(
+        this.oldFormData.recipient_agent_id?this.oldFormData.recipient_agent_id:'',
+        Validators.compose([
+          Validators.required
+        ])
+      ),
+    });
+
+  }
+  async onSubmit( values ) {
+    console.log(values);
+    values.amount_receive=values.receivable_amount;
+
+    localStorage.setItem('orderData', JSON.stringify(values));
+    this.router.navigate( ['/review-order'] );
+  }
+
+
+/***:- gt branch list -:***/
+ async getBranchList(){
+    this.api.getApiData(this.branchListUrl,true).then((brnch: any)=>{
+      if(brnch.success){
+        this.branchList= brnch.data;
+      }
+    }).catch((err)=>{
+      console.log(err);
+    });
+  }
+/***:- gt branch list -:***/
+ async getAgentList(branchId: any){
+    this.api.getApiData(`${this.agentListUrl}?branch_id=${branchId}`,true).then((agnt: any)=>{
+      console.log('agnt',agnt.data);
+      if(agnt.success){
+        this.agentList= agnt.data;
+      }
+    }).catch((err)=>{
+      console.log(err);
+    });
+  }
+
+/***:- get all setting -:***/
+ async getSetting(){
+    this.api.getApiData(this.settingUrl,true).then( async (sett: any)=>{
+      if(sett.success){
+        for await (const iterator of sett.data) {
+          if(iterator.key==='platform_commission'){
+              this.platformCommission=iterator.value;
+          }
+        }
+        this.setting= sett.data[0];
+      }
+    }).catch((err)=>{
+      console.log(err);
+    });
+  }
+
+
+   /***:- update array -:***/
+  async keypressInput( e, type ) {
+    this.platformCommission=parseFloat(this.platformCommission);
+
+    if(type=='price_to_send'){
+        this.updateInput();
+    }
+
+    // if(type=='receivable_amount'){
+    // const priceToReceived=this.validationsForm.get('receivable_amount').value;
+    // this.priceToSend=(priceToReceived/((100+this.platformCommission)/100)).toFixed(2);
+    // this.validationsForm.get('price_to_send').setValue(this.priceToSend);
+    // }
+
+    setTimeout(() => {
+    this.updateInput();
+    }, 500);
+
+
+  }
+
+  updateInput(){
+    const priceToSend=this.validationsForm.get('price_to_send').value;
+    this.receivableAmount=(priceToSend-((this.platformCommission/100)*priceToSend)).toFixed(2);
+    this.validationsForm.get('receivable_amount').setValue(this.receivableAmount);
+    }
+  async updateOpt( e,type: string ) {
+    if(type==='branch'){
+      for await (const iterator of this.branchList) {
+        if(iterator.id==e.detail.value ){
+              console.log('iterator',iterator);
+              localStorage.setItem('branch', `${iterator.name}`);
+              localStorage.setItem('branch_id',iterator.id);
+            }
+          }
+
+          await this.getAgentList(e.detail.value);
+    }
+    if(type==='agent'){
+      for await (const iterator of this.agentList) {
+            if(iterator.id==e.detail.value ){
+              console.log('agent', `${iterator.first_name } ${iterator.last_name}` );
+              localStorage.setItem('agent', `${iterator.first_name } ${iterator.last_name}`);
+              localStorage.setItem('agent_id', iterator.id );
+            }
+        }
+    }
+
+    //console.log( e.detail.value );
+  }
+
+
+  select(event: any) {
+
+    console.log('tab',event);
+    this.validationsForm.get('receivable_amount').setValue('');
+    this.validationsForm.get('price_to_send').setValue('');
+
+   if (event.target.select) { // tapped directly on html input
+     event.target.select();
+   } else if (event.target.children[0].select) { // tapped on the wrapper
+     event.target.children[0].select();
+   }
+ }
+  selectNumber(event: any) {
+    this.validationsForm.get('sender_contact_no').setValue(0);
+ }
+
+ changeReceivingCurrency(e) {
+
+    console.log(e.target.value);
+
+  }
+ changeSendingCurrency(e) {
+
+    console.log(e.target.value);
+
+  }
+}

@@ -1,0 +1,74 @@
+<ion-content>
+  <div class="crear-order">
+    <p class="logo"><img src="/assets/images/logo.png"></p>
+    <h1>RECEIVER INFORMATION</h1>
+
+    <ion-label color="danger" *ngIf='loginErr.errStatus'>
+      <strong>{{loginErr.msg}}</strong>
+    </ion-label>
+
+    <div class="information2">
+
+
+
+      <form>
+
+
+        <div class="pindiv">Collection Pin :<span>{{ code }}</span></div>
+        <div class="information">
+          <h3>Sender Information</h3>
+          <div class="infodiv">
+            <p>Name : {{ orderDetail.sender_name }}</p>
+            <p>Phone No. : {{ orderDetail.sender_contact_no }}</p>
+            <p>Address. : {{ orderDetail.sender_address }}</p>
+            <!-- <p>Amount to Send: ZAR {{ orderDetail.price_to_send }}</p> -->
+
+          </div>
+        </div>
+        <div class="information">
+          <h3>Receiver Information</h3>
+          <div class="infodiv">
+            <p>Name : {{ orderDetail.recipient_name }}</p>
+            <p>Phone : {{ orderDetail.recipient_contact_no }}</p>
+            <p>Receiver ID . : {{ orderDetail.recipient_passport }}</p>
+          </div>
+        </div>
+        <div class="amountreceive">Amount Receivable :<span>ZAR {{ orderDetail.price_to_send }}</span> </div>
+        <div class="amountreceive">Branch Name :<span> {{ branchName }}</span> </div>
+        <div class="amountreceive">Agent Name :<span> {{ agentName }}</span> </div>
+        <!-- <div class="amountreceive">Agent Name :<span> {{ orderDetail.agent.id }}</span> </div> -->
+
+        <div class="verified">
+          <input type="checkbox" id="doc" (change)="onChange($event)" value="1">
+          <label for="doc" class="doc"> Document Verified</label>
+
+        </div>
+
+
+
+        <input type="submit" value="DISBURSE PAYMENT" class="submitbut" (click)="onSubmit()" [disabled]="!docVerify">
+
+
+      </form>
+
+    </div>
+    <div class="back text-center">
+
+      <a (click)="backToEdit('receiver-information')"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back
+        To Edit</a>
+    </div>
+
+
+    <!-- <div class="back text-center" *ngIf="showSuccessForm">
+      <ion-footer>
+
+        <h3>Order submitted successfully.</h3>
+        <div class="amountreceive">
+          <span>Order closed successfully.</span> </div>
+        <a (click)="backToEdit('dashboard')"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back To
+          Dashboard</a>
+      </ion-footer>
+    </div> -->
+  </div>
+
+</ion-content>

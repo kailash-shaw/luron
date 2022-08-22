@@ -1,0 +1,45 @@
+<ion-content>
+  <div class="loginsection">
+    <div class="logininner">
+      <div class="loginlogo"><img src="assets/images/logo.png"></div>
+      <h1>Login to <span>LURON</span></h1>
+
+      <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+      <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+        <input type="text" class="form-control" placeholder="Email" formControlName="email">
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.email">
+            <div class="error-message" *ngIf="validationsForm.get('email').hasError(validation.type) && (validationsForm.get('email').dirty ||
+              validationsForm.get('email').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+        <input type="password" class="form-control" placeholder="Password" formControlName="password">
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.password">
+            <div class="error-message"
+              *ngIf="validationsForm.get('password').hasError(validation.type) && (validationsForm.get('password').dirty || validationsForm.get('password').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+        <div class="forgotpass">
+          <div><input type="checkbox" formControlName="rememberMe" id="remember"> <label class="remember-me"
+              for="remember">
+              Remember
+              me</label></div>
+          <div><a routerLink="/forgot-password" routerDirection="forward">Forgot Password</a></div>
+        </div>
+        <button type="submit" class="loginbutton" [disabled]="!validationsForm.valid">LOGIN</button>
+      </form>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,32 @@
+<ion-content>
+  <div class="crear-order">
+    <p class="logo"><img src="/assets/images/logo.png"></p>
+    <h1>REVIEW ORDER</h1>
+    <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+    <form>
+      <div class="forminner recive">
+        <h3>SENDER DETAILS</h3>
+        <div class="revierinner"><strong>Full Name</strong> : {{ agentList.sender_name }}</div>
+        <div class="revierinner"><strong>Contact Number</strong> : {{ agentList.sender_contact_no }}</div>
+        <div class="revierinner"><strong>Address </strong> : {{ agentList.sender_address }}</div>
+        <div class="revierinner"><strong>Sending Amount</strong> :ZAR {{ agentList.price_to_send }}</div>
+        <div class="revierinner"><strong>Receivable Amount</strong> :ZAR {{ agentList.receivable_amount }}</div>
+
+      </div>
+      <div class="forminner recive">
+        <h3>RECIPIENT DETAILS</h3>
+        <div class="revierinner"><strong>Full Name</strong> : {{ agentList.recipient_name }}</div>
+        <div class="revierinner"><strong>Contact Number</strong> : {{ agentList.recipient_contact_no }}</div>
+        <div class="revierinner"><strong>ID/Passport No</strong> : {{ agentList.recipient_passport}}</div>
+
+        <div class="revierinner"><strong>Branch</strong> : {{ branch}}</div>
+        <div class="revierinner"><strong>Agent</strong> : {{ agent }}</div>
+      </div>
+      <input type="button" value="Confirm Order " class="submitbut" (click)="onSubmit()">
+
+      <div class="back"><a (click)="backToEdit()"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back To Edit</a>
+      </div>
+    </form>
+  </div>
+
+</ion-content>

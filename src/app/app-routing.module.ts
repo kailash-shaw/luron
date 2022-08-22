@@ -1,0 +1,82 @@
+import { NgModule } from '@angular/core';
+import { PreloadAllModules, RouterModule, Routes } from '@angular/router';
+
+import { LoginCheckService } from './services/login-check.service';
+import { CheckLoginService } from './services/check-login.service';
+
+const routes: Routes = [
+  {
+    path: '',
+    redirectTo: 'login',
+    pathMatch: 'full'
+  },
+  {
+    path: 'login',
+    canActivate: [LoginCheckService],
+    loadChildren: () => import('./login/login.module').then( m => m.LoginPageModule)
+  },
+  {
+    path: 'forgot-password',
+    canActivate: [LoginCheckService],
+    loadChildren: () => import('./forgot-password/forgot-password.module').then( m => m.ForgotPasswordPageModule)
+  },
+  {
+    path: 'dashboard',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import('./dashboard/dashboard.module').then( m => m.DashboardPageModule)
+  },
+  {
+    path: 'create-order',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import('./create-order/create-order.module').then( m => m.CreateOrderPageModule)
+  },
+  {
+    path: 'order-confirmation/:code',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import('./order-confirmation/order-confirmation.module').then( m => m.OrderConfirmationPageModule)
+  },
+  {
+    path: 'review-order',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import('./review-order/review-order.module').then( m => m.ReviewOrderPageModule)
+  },
+  {
+    path: 'receiver-information',
+     canActivate: [CheckLoginService],
+    loadChildren: () => import('./receiver-information/receiver-information.module').then( m => m.ReceiverInformationPageModule)
+  },
+  {
+    path: 'receiver-details/:code',
+     canActivate: [CheckLoginService],
+    loadChildren: () => import('./receiver-details/receiver-details.module').then( m => m.ReceiverDetailsPageModule)
+  },
+
+  {
+    path: 'payments',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import('./payments/payments.module').then( m => m.PaymentsPageModule)
+  },
+  {
+    path: 'order-closed',
+    canActivate: [CheckLoginService],
+    loadChildren: () => import('./order-closed/order-closed.module').then( m => m.OrderClosedPageModule)
+  },
+  {
+    path: 'fund-transfer',
+    loadChildren: () => import('./fund-transfer/fund-transfer.module').then( m => m.FundTransferPageModule)
+  },
+  {
+    path: 'list-all-fund',
+    loadChildren: () => import('./list-all-fund/list-all-fund.module').then( m => m.ListAllFundPageModule)
+  },
+
+
+];
+
+@NgModule({
+  imports: [
+    RouterModule.forRoot(routes, { preloadingStrategy: PreloadAllModules })
+  ],
+  exports: [RouterModule]
+})
+export class AppRoutingModule {}

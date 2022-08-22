@@ -1,0 +1,36 @@
+<ion-content>
+  <div class="confirmorder">
+    <div class="confirminner">
+      <p class="logo"><img src="/assets/images/logo.png"></p>
+      <h1>RECEIVER INFORMATION</h1>
+      <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+      <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+
+        <ion-item>
+          <ion-label position="floating">Collection Pin*</ion-label>
+          <ion-input formControlName="code"></ion-input>
+        </ion-item>
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.code">
+            <div class="error-message" *ngIf="validationsForm.get('code').hasError(validation.type) &&
+              (validationsForm.get('code').dirty ||
+              validationsForm.get('code').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+        <button type="submit" class="submitbut" [disabled]="!validationsForm.valid">GET
+          DETAILS</button>
+        <div class="back text-center"><a (click)="backToDashboard()"><i class="fa fa-arrow-left" aria-hidden="true"></i>
+            Back</a>
+        </div>
+
+        <!-- <input type="text" placeholder="Collection Pin" class="form-control" code>
+        <input type="button" value="GET DETAILS" class="submitbut"> -->
+      </form>
+    </div>
+  </div>
+
+</ion-content>

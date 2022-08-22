@@ -1,0 +1,75 @@
+<ion-content>
+  <div class="crear-order">
+
+    <p class="logo"><img src="/assets/images/logo.png"></p>
+    <h1>Fund Transfer</h1>
+    <ion-label [color]="loginErr.color" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+    <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+      <div class="forminner">
+        <!-- <h3>SENDER DETAILS</h3> -->
+
+        <ion-item>
+          <ion-label position="floating"> Select Agent *</ion-label>
+
+          <ionic-selectable item-content formControlName="recipient_agent_id" itemValueField="id" itemTextField="name"
+            [items]="agentList" [canSearch]="true" (onChange)="portChange($event)">
+          </ionic-selectable>
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.recipient_agent_id">
+            <div class="error-message" *ngIf="validationsForm.get('recipient_agent_id').hasError(validation.type) &&
+              (validationsForm.get('recipient_agent_id').dirty ||
+              validationsForm.get('recipient_agent_id').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+        <ion-item>
+          <ion-label position="floating">Fund To Transfer (ZAR)</ion-label>
+          <ion-input (click)="selectNumber($event)" type="number" formControlName="fund_amount" min="0"></ion-input>
+
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.fund_amount">
+            <div class="error-message" *ngIf="validationsForm.get('fund_amount').hasError(validation.type) &&
+              (validationsForm.get('fund_amount').dirty ||
+              validationsForm.get('fund_amount').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+        <ion-item>
+          <ion-label position="floating">Notes</ion-label>
+          <ion-textarea formControlName="notes"></ion-textarea>
+        </ion-item>
+
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.notes">
+            <div class="error-message" *ngIf="validationsForm.get('notes').hasError(validation.type) &&
+              (validationsForm.get('notes').dirty ||
+              validationsForm.get('notes').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+
+      <button type="submit" class="loginbutton" class="submitbut" [disabled]="!validationsForm.valid">Transfer</button>
+
+    </form>
+
+
+  </div>
+
+</ion-content>
