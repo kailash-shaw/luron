@@ -10,6 +10,12 @@ export class HelperService {
   validationMessage() {
     return {
       /***:- add inspection validation-:***/
+      expence_amount: [
+        { type: 'required', message: 'Please enter the expenses amount.' },
+      ],
+      receive_amount: [
+        { type: 'required', message: 'Please enter the received amount.' },
+      ],
       fund_amount: [
         { type: 'required', message: 'Please enter the price to be send.' },
       ],

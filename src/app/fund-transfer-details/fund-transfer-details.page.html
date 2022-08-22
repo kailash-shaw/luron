@@ -2,7 +2,7 @@
   <div class="crear-order">
 
     <p class="logo"><img src="/assets/images/logo.png"></p>
-    <h1>Fund Transfer Lists</h1>
+    <h1>Fund Transfer Detail</h1>
     <div class="forminner recive">
       <ion-item *ngFor="let data of transferData;let i = index;">
         <ion-row class="row">
@@ -46,7 +46,64 @@
       <span *ngIf="transferData.length==0">No data found.</span>
     </div>
 
-    <div class="back"><a routerLink="/dashboard" routerDirection="root"><i class="fa fa-arrow-left"
+    <h1>Fund received</h1>
+    <ion-label [color]="loginErr.color" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
+    <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
+      <div class="forminner">
+        <!-- <h3>SENDER DETAILS</h3> -->
+
+        <ion-item>
+          <ion-label position="floating"> Expenses</ion-label>
+          <ion-input type="hidden" formControlName="fund_id" value="{{ transferId}}"></ion-input>
+          <ion-input type="hidden" formControlName="send_amount" value="{{ sendAmount }}">
+          </ion-input>
+
+
+          <ion-input type="number" formControlName="expence_amount" min="0"
+            (keypress)="keypressInput($event,'price_to_send')" (keydown)="keypressInput($event,'price_to_send')"
+            (keyup)="keypressInput($event,'price_to_send')" (change)="keypressInput($event,'price_to_send')">
+          </ion-input>
+
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.expence_amount">
+            <div class="error-message" *ngIf="validationsForm.get('expence_amount').hasError(validation.type) &&
+              (validationsForm.get('expence_amount').dirty ||
+              validationsForm.get('expence_amount').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+
+
+        <ion-item>
+          <ion-label position="floating">Fund To Received (ZAR)</ion-label>
+          <ion-input (click)="selectNumber($event)" type="number" formControlName="receive_amount" min="0"></ion-input>
+
+        </ion-item>
+
+        <div class="validation-errors">
+          <ng-container *ngFor="let validation of validationMessages.receive_amount">
+            <div class="error-message" *ngIf="validationsForm.get('receive_amount').hasError(validation.type) &&
+              (validationsForm.get('receive_amount').dirty ||
+              validationsForm.get('receive_amount').touched)">
+              <ion-icon name="information-circle-outline" color="danger"></ion-icon>
+              <ion-label color="danger"> {{ validation.message }}</ion-label>
+            </div>
+          </ng-container>
+        </div>
+      </div>
+
+
+      <button type="submit" class="loginbutton" class="submitbut" [disabled]="!validationsForm.valid">Received
+        Fund {{ validationsForm.valid }}</button>
+
+    </form>
+
+
+    <div class="back"><a routerLink="/list-all-fund" routerDirection="root"><i class="fa fa-arrow-left"
           aria-hidden="true"></i>
         Back </a>
     </div>

@@ -222,6 +222,8 @@ agent_id: any;
     this.receivableAmount=(priceToSend-((this.platformCommission/100)*priceToSend)).toFixed(2);
     this.validationsForm.get('receivable_amount').setValue(this.receivableAmount);
     }
+
+
   async updateOpt( e,type: string ) {
     if(type==='branch'){
       for await (const iterator of this.branchList) {

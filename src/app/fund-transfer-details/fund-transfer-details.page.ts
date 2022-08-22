@@ -3,6 +3,15 @@ import { Router,ActivatedRoute } from '@angular/router';
 import { ApiService } from '../services/api.service';
 
 
+
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
+import { HelperService } from '../services/helper.service';
+
+
+
+
+
+
 @Component({
   selector: 'app-fund-transfer-details',
   templateUrl: './fund-transfer-details.page.html',
@@ -15,34 +24,82 @@ export class FundTransferDetailsPage implements OnInit {
   keepLogin = true;
   loginErr = {
     errStatus: false,
-    msg: ''
+    msg: '',
+    color : 'danger'
   };
 
-apiUrl = 'agent/close-order';
+sendAmount: any=0;
+receivableAmount: any=0;
+receiveAmount: any=0;
+apiUrl = 'agent/receive-fund';
 transferList='agent/list-fund-transfer';
+
+
+validationsForm: FormGroup;
+
 
 
   constructor( private router: Router,
      public route: ActivatedRoute,
-     public api: ApiService) { }
+     public api: ApiService,
+     private helperService: HelperService,
+    public formBuilder: FormBuilder) { }
+
+    validationMessages=this.helperService.validationMessage();
 
   async ngOnInit() {
     this.transferId = this.route.snapshot.paramMap.get( 'id' );
 
-    console.log(this.transferId);
+    // console.log(this.transferId);
+    await this.load();
    await this.getTransferFundDetails( this.transferId);
   }
 
 
 
-  /***:- transfer details -:***/
+  async load() {
+    this.validationsForm=this.formBuilder.group( {
+      expence_amount: new FormControl(
+        0,
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
 
+      receive_amount: new FormControl(
+        this.receiveAmount,
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+
+
+      fund_id: new FormControl(
+        this.transferId
+      ),
+      send_amount: new FormControl(
+        this.sendAmount
+      ),
+
+
+    } );
+
+  }
+
+
+
+
+  /***:- transfer details -:***/
    async getTransferFundDetails(id: any){
     this.api.authApiGetData(this.transferList+`/${id}`,true).then( async (sett: any)=>{
       if(sett.success){
         this.transferData=await sett.data;
+        this.sendAmount=this.transferData[0].send_amount;
 
-        console.log('55555555555555',this.transferData.recipient_agent);
+        this.receiveAmount= this.sendAmount;
+
+        this.validationsForm.get('receive_amount').setValue(this.receiveAmount);
+
       }
     }).catch((err)=>{
       console.log(err);
@@ -54,12 +111,13 @@ transferList='agent/list-fund-transfer';
       async ( res: any ) => {
         if ( res.success ) {
             this.loginErr.errStatus = true;
+            this.loginErr.color = 'success';
              this.loginErr.msg = 'Fund received successfully.';
             //  this.router.navigate( [`/dashboard`] );
         } else {
-
+this.loginErr.color = 'danger';
           this.loginErr.errStatus = true;
-          this.loginErr.msg = 'Failed to closed the order. Please check the collection pin.';
+          this.loginErr.msg = 'Failed to received the fund.';
         }
       },
       err => {
@@ -77,6 +135,35 @@ transferList='agent/list-fund-transfer';
     );
 
   }
+
+
+
+
+
+   /***:- update array -:***/
+  async keypressInput( e, type ) {
+    // this.platformCommission=parseFloat(this.platformCommission);
+
+
+        this.updateInput();
+
+
+    setTimeout(() => {
+    this.updateInput();
+    }, 500);
+
+
+  }
+
+  updateInput(){
+    const  sendAmount=this.validationsForm.get('send_amount').value;
+    const expenceAmount=this.validationsForm.get('expence_amount').value;
+    this.receivableAmount=(sendAmount-expenceAmount).toFixed(2);
+    this.validationsForm.get('receive_amount').setValue(this.receivableAmount);
+    }
+
+
+
 
 
 }
