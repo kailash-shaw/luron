@@ -1,0 +1,66 @@
+<ion-content>
+  <div class="crear-order">
+
+    <p class="logo"><img src="/assets/images/logo.png"></p>
+    <h1>Fund Received Lists</h1>
+    <div class="forminner recive">
+
+
+      <ion-item *ngFor="let data of receivedData;let i = index;">
+        <ion-row class="row" (click)="transferDetails(data.id)">
+          <!-- <ion-col size="5">
+        <strong> SL#</strong>
+
+      </ion-col>
+      <ion-col size="7">
+        {{ i+1  }}
+      </ion-col> -->
+
+
+          <ion-col size="5">
+            <strong> FROM </strong>
+
+          </ion-col>
+          <ion-col size="7">
+            {{ data.recipient_agent.first_name }} {{ data.recipient_agent.last_name }}
+          </ion-col>
+
+
+          <ion-col size="5">
+            <strong> Branch</strong>
+
+          </ion-col>
+          <ion-col size="7">
+            {{ data.recipient_agent.branch.name }}
+          </ion-col>
+
+
+
+          <ion-col size="5">
+            <strong>Amount</strong>
+          </ion-col>
+          <ion-col size="7">
+            ZAR {{ data.send_amount }}
+          </ion-col>
+          <ion-col size="5">
+
+            <strong>Date</strong>
+          </ion-col>
+          <ion-col size="7">
+
+            {{ data.created_at |date }}
+          </ion-col>
+
+        </ion-row>
+
+      </ion-item>
+      <span *ngIf="receivedData.length==0">No data found.</span>
+    </div>
+
+    <div class="back"><a routerLink="/dashboard" routerDirection="root"><i class="fa fa-arrow-left"
+          aria-hidden="true"></i>
+        Back </a>
+    </div>
+
+  </div>
+</ion-content>

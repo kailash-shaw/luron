@@ -73,6 +73,22 @@ const routes: Routes = [
     path: 'fund-transfer-details/:id',
     loadChildren: () => import('./fund-transfer-details/fund-transfer-details.module').then( m => m.FundTransferDetailsPageModule)
   },
+  {
+    path: 'fund-received-list',
+    loadChildren: () => import('./fund-received-list/fund-received-list.module').then( m => m.FundReceivedListPageModule)
+  },
+  {
+    path: 'fund-send-list',
+    loadChildren: () => import('./fund-send-list/fund-send-list.module').then( m => m.FundSendListPageModule)
+  },
+  {
+    path: 'fund-send-confirmations',
+    loadChildren: () => import('./fund-send-confirmations/fund-send-confirmations.module').then( m => m.FundSendConfirmationsPageModule)
+  },
+  {
+    path: 'fund-received-confirmations',
+    loadChildren: () => import('./fund-received-confirmations/fund-received-confirmations.module').then( m => m.FundReceivedConfirmationsPageModule)
+  },
 
 
 ];

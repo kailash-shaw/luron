@@ -108,10 +108,9 @@ export class FundTransferPage implements OnInit {
           this.loginErr.errStatus=true;
           this.loginErr.msg=res.message;
           this.loginErr.color='success';
-          //this.router.navigate( [`/order-confirmation/${res.data.secret_code}`] );
-          // this.router.navigate( [`/order-closed`] );
-
           this.validationsForm.reset();
+          this.router.navigate( [`/fund-send-confirmations`] );
+
         } else {
 
           this.loginErr.errStatus=true;

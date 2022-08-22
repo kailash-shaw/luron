@@ -72,6 +72,12 @@ validationsForm: FormGroup;
           Validators.required
         ] )
       ),
+      notes: new FormControl(
+        '',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
 
 
       fund_id: new FormControl(
@@ -113,7 +119,7 @@ validationsForm: FormGroup;
             this.loginErr.errStatus = true;
             this.loginErr.color = 'success';
              this.loginErr.msg = 'Fund received successfully.';
-            //  this.router.navigate( [`/dashboard`] );
+             this.router.navigate( [`/fund-received-confirmations`] );
         } else {
 this.loginErr.color = 'danger';
           this.loginErr.errStatus = true;
@@ -157,9 +163,20 @@ this.loginErr.color = 'danger';
 
   updateInput(){
     const  sendAmount=this.validationsForm.get('send_amount').value;
-    const expenceAmount=this.validationsForm.get('expence_amount').value;
-    this.receivableAmount=(sendAmount-expenceAmount).toFixed(2);
-    this.validationsForm.get('receive_amount').setValue(this.receivableAmount);
+    const receiveAmount=this.validationsForm.get('receive_amount').value;
+
+    if(receiveAmount>sendAmount){
+          this.loginErr.color = 'danger';
+          this.loginErr.errStatus = true;
+          this.loginErr.msg = 'The sending amount should be less than or equal to receiving amount.';
+
+    }else{
+        this.loginErr.errStatus = false;
+          this.loginErr.msg = '';
+          // this.validationsForm.valid=false;
+    }
+    this.receivableAmount=(sendAmount-receiveAmount).toFixed(2);
+    this.validationsForm.get('expence_amount').setValue(this.receivableAmount);
     }
 
 
