@@ -69,6 +69,10 @@ const routes: Routes = [
     path: 'list-all-fund',
     loadChildren: () => import('./list-all-fund/list-all-fund.module').then( m => m.ListAllFundPageModule)
   },
+  {
+    path: 'fund-transfer-details/:id',
+    loadChildren: () => import('./fund-transfer-details/fund-transfer-details.module').then( m => m.FundTransferDetailsPageModule)
+  },
 
 
 ];
