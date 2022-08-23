@@ -123,8 +123,8 @@ h1 span{
 }
 
 #footer {
-  position:absolute;
-  top:0;
+  /* position:absolute;
+  top:0; */
   width:100%;
   background:#e9c517 !important;
 }

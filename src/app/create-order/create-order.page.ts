@@ -113,7 +113,7 @@ receiving_country_code: any;
         ])
       ),
       commission_percentage: new FormControl(
-        this.oldFormData.commission_percentage?this.oldFormData.commission_percentage:6,
+        this.oldFormData.commission_percentage?this.oldFormData.commission_percentage:0,
         Validators.compose([
           Validators.required
         ])
