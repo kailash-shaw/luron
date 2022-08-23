@@ -36,8 +36,13 @@ res: any;
 
 
 
-   async onSubmit(  ) {
-    await this.api.authApiPostData( this.apiUrl, JSON.parse(localStorage.getItem('orderData')), true ).then(
+  async onSubmit() {
+
+    const orderData=JSON.parse( localStorage.getItem( 'orderData' ) );
+    orderData.recipient_currency=orderData.receiving_currency;
+    orderData.commission_percent=orderData.commission_percentage;
+
+    await this.api.authApiPostData( this.apiUrl,orderData, true ).then(
       async ( res: any ) => {
         if ( res.success ) {
           console.log('res',res);

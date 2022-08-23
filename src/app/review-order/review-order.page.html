@@ -9,8 +9,10 @@
         <div class="revierinner"><strong>Full Name</strong> : {{ agentList.sender_name }}</div>
         <div class="revierinner"><strong>Contact Number</strong> : {{ agentList.sender_contact_no }}</div>
         <div class="revierinner"><strong>Address </strong> : {{ agentList.sender_address }}</div>
-        <div class="revierinner"><strong>Sending Amount</strong> :ZAR {{ agentList.price_to_send }}</div>
-        <div class="revierinner"><strong>Receivable Amount</strong> :ZAR {{ agentList.receivable_amount }}</div>
+        <div class="revierinner"><strong>Sending Amount</strong> : {{ (agentList.sending_currency).toUpperCase() }}
+          {{ agentList.price_to_send }}</div>
+        <div class="revierinner"><strong>Receivable Amount</strong> :{{ (agentList.receiving_currency).toUpperCase()}}
+          {{ agentList.receivable_amount }}</div>
 
       </div>
       <div class="forminner recive">

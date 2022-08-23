@@ -55,7 +55,7 @@
 
         <ion-item>
           <ion-label position="floating">Net Fund Received </ion-label>
-          <ion-input (click)="selectNumber($event)" type="number" formControlName="receive_amount" min="0" required
+          <ion-input type="number" formControlName="receive_amount" min="0" required
             (keypress)="keypressInput($event,'price_to_send')" (keydown)="keypressInput($event,'price_to_send')"
             (keyup)="keypressInput($event,'price_to_send')" (change)="keypressInput($event,'price_to_send')">
           </ion-input>

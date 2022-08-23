@@ -24,6 +24,7 @@ export class CreateOrderPage implements OnInit {
     msg: ''
   };
  apiUrl = 'agent/create-order';
+ userInfoUrl = 'agent/details';
  branchListUrl='branches';
  settingUrl='settings';
  agentListUrl='agents';
@@ -41,7 +42,16 @@ branch: any;
 agent: any;
 branch_id: any;
 agent_id: any;
+userInfo: any=[];
 
+
+sending_country_code: any;
+receiving_country_code: any;
+
+  $currency_convert=false;
+  $commission: any;
+  $USD_rate: any;
+  $recipient_amount: any=0;
 
   constructor(
 
@@ -60,6 +70,7 @@ agent_id: any;
     await this.load();
     await this.getBranchList();
     // await this.getAgentList();
+    await this.getUserInfoDetails();
     await this.getSetting();
 
     this.branch=localStorage.getItem('branch')?localStorage.getItem('branch'):'';
@@ -151,6 +162,8 @@ agent_id: any;
   async onSubmit( values ) {
     console.log(values);
     values.amount_receive=values.receivable_amount;
+    values.conversion_rate=localStorage.getItem('conversion_rate');
+
 
     localStorage.setItem('orderData', JSON.stringify(values));
     this.router.navigate( ['/review-order'] );
@@ -162,6 +175,20 @@ agent_id: any;
     this.api.getApiData(this.branchListUrl,true).then((brnch: any)=>{
       if(brnch.success){
         this.branchList= brnch.data;
+      }
+    }).catch((err)=>{
+      console.log(err);
+    });
+  }
+/***:- get user info details -:***/
+ async getUserInfoDetails(){
+    this.api.authApiGetData(this.userInfoUrl,true).then((usrInfo: any)=>{
+
+      console.log('user info',usrInfo);
+      if(usrInfo.success){
+        this.userInfo= usrInfo.data;
+        this.sending_country_code=this.userInfo.branch.country.short_name;
+        console.log(this.sending_country_code);
       }
     }).catch((err)=>{
       console.log(err);
@@ -188,7 +215,7 @@ agent_id: any;
               this.platformCommission=iterator.value;
           }
         }
-        this.setting= sett.data[0];
+        this.setting= sett.data;
       }
     }).catch((err)=>{
       console.log(err);
@@ -217,10 +244,13 @@ agent_id: any;
 
   }
 
-  updateInput(){
+  updateInput() {
+    console.log('kailash');
     const priceToSend=this.validationsForm.get('price_to_send').value;
-    this.receivableAmount=(priceToSend-((this.platformCommission/100)*priceToSend)).toFixed(2);
-    this.validationsForm.get('receivable_amount').setValue(this.receivableAmount);
+    /*this.receivableAmount=(priceToSend-((this.platformCommission/100)*priceToSend)).toFixed(2);
+    this.validationsForm.get('receivable_amount').setValue(this.receivableAmount);*/
+
+    this.calculations();
     }
 
 
@@ -240,6 +270,8 @@ agent_id: any;
       for await (const iterator of this.agentList) {
             if(iterator.id==e.detail.value ){
               console.log('agent', `${iterator.first_name } ${iterator.last_name}` );
+              console.log('agent_country_code', iterator.branch.country.short_name );
+              this.receiving_country_code=iterator.branch.country.short_name;
               localStorage.setItem('agent', `${iterator.first_name } ${iterator.last_name}`);
               localStorage.setItem('agent_id', iterator.id );
             }
@@ -247,6 +279,8 @@ agent_id: any;
     }
 
     //console.log( e.detail.value );
+
+    this.calculations();
   }
 
 
@@ -260,7 +294,9 @@ agent_id: any;
      event.target.select();
    } else if (event.target.children[0].select) { // tapped on the wrapper
      event.target.children[0].select();
-   }
+    }
+
+    this.calculations();
  }
   selectNumber(event: any) {
     this.validationsForm.get('sender_contact_no').setValue(0);
@@ -268,12 +304,77 @@ agent_id: any;
 
  changeReceivingCurrency(e) {
 
-    console.log(e.target.value);
+   console.log( e.target.value );
+
+   this.calculations();
 
   }
  changeSendingCurrency(e) {
 
-    console.log(e.target.value);
+   console.log( e.target.value );
 
+   this.calculations();
+
+  }
+
+  calculations(){
+ this.$USD_rate = 1;
+       this.$currency_convert = false;
+        const   $sending_currency = this.validationsForm.get('sending_currency').value ;
+        const $reciving_currency = this.validationsForm.get('receiving_currency').value;
+       const  $sending_amount = parseFloat(this.validationsForm.get('price_to_send').value);
+       this.$commission = parseFloat(this.validationsForm.get('commission_percentage').value);
+       const  $sending_country_sname = this.sending_country_code;
+       const  $reciving_country_sname = this.receiving_country_code;
+
+      if($sending_currency != $reciving_currency){
+            this.$currency_convert = true;
+      }
+
+      this.$commission = $sending_amount * (this.$commission/100);
+    const $commission_amount=parseFloat( this.$commission );
+
+    if ( !this.$currency_convert ) {
+      // Same currency
+            this.$recipient_amount = $sending_amount - $commission_amount;
+        }else{
+            if($sending_country_sname == 'rsa' || $reciving_country_sname == 'rsa'){ //South Africa
+              this.$USD_rate=this.setting.filter( (k)=>{
+                if ( k.key=='SA_USD_Rate' ) {
+                  return k.value;
+                };
+
+              } );
+              this.$USD_rate=parseFloat(this.$USD_rate[0].value);
+            } else{
+             this.$USD_rate=this.setting.filter( ( k ) => {
+                if ( k.key=='ZIM/ZAM_USD_Rate' ) {
+                  return k.value;
+                };
+
+             } );
+
+              this.$USD_rate=parseFloat(this.$USD_rate[0].value);
+
+            }
+            this.$recipient_amount = $sending_amount - $commission_amount;
+            if($sending_currency == 'zar'){
+                this.$recipient_amount = this.$recipient_amount / this.$USD_rate;
+            }else{
+                this.$recipient_amount = this.$recipient_amount * this.$USD_rate;
+            }
+    }
+
+    this.validationsForm.get( 'receivable_amount' ).setValue( this.$recipient_amount.toFixed( 2 ) );
+    localStorage.setItem( 'conversion_rate', this.$USD_rate );
+    console.log( `'commission_amount'=>${$commission_amount},
+                  'sending_amount' => ${$sending_amount},
+                  'recipient_amount'=>${this.$recipient_amount.toFixed(2)},
+                 'sending_currency'=>${$sending_currency},
+            'recipient_currency'=>${$reciving_currency},
+            'commission_currency'=>${$sending_currency},
+            'conversion_rate'=>${this.$USD_rate}
+
+    `);
   }
 }

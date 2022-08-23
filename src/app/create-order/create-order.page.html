@@ -113,7 +113,11 @@
         <ion-item>
           <ion-label position="floating">Commission Percentage * </ion-label>
           <ion-input type="text" formControlName="commission_percentage"
-            (change)="keypressInput($event,'commission_percentage')"></ion-input>
+            (keypress)="keypressInput($event,'commission_percentage')"
+            (keyup)="keypressInput($event,'commission_percentage')"
+            (change)="keypressInput($event,'commission_percentage')"
+            (change)="keypressInput($event,'commission_percentage')">
+          </ion-input>
         </ion-item>
 
 
