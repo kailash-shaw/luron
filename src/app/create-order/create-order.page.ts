@@ -227,6 +227,9 @@ receiving_country_code: any;
 
         this.platformCommissionDefault=parseFloat( this.platformCommissionDefault[0].value );
 
+        console.log( 'this.platformCommissionDefault', this.platformCommissionDefault );
+        this.validationsForm.get('commission_percentage').setValue(this.platformCommissionDefault);
+
       }
     }).catch((err)=>{
       console.log(err);
@@ -256,7 +259,7 @@ receiving_country_code: any;
   }
 
   updateInput() {
-    console.log('kailash');
+
     const priceToSend=this.validationsForm.get('price_to_send').value;
     /*this.receivableAmount=(priceToSend-((this.platformCommission/100)*priceToSend)).toFixed(2);
     this.validationsForm.get('receivable_amount').setValue(this.receivableAmount);*/
