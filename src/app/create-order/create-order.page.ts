@@ -52,7 +52,7 @@ receiving_country_code: any;
   $commission: any;
   $USD_rate: any;
   $recipient_amount: any=0;
-
+  platformCommissionDefault: any=0;
   constructor(
 
     public api: ApiService,
@@ -113,7 +113,7 @@ receiving_country_code: any;
         ])
       ),
       commission_percentage: new FormControl(
-        this.oldFormData.commission_percentage?this.oldFormData.commission_percentage:0,
+        this.oldFormData.commission_percentage?this.oldFormData.commission_percentage:this.platformCommissionDefault,
         Validators.compose([
           Validators.required
         ])
@@ -216,6 +216,17 @@ receiving_country_code: any;
           }
         }
         this.setting= sett.data;
+
+
+                     this.platformCommissionDefault=this.setting.filter( ( k ) => {
+                if ( k.key=='platform_commission' ) {
+                  return k.value;
+                };
+
+             } );
+
+        this.platformCommissionDefault=parseFloat( this.platformCommissionDefault[0].value );
+
       }
     }).catch((err)=>{
       console.log(err);
@@ -338,7 +349,7 @@ receiving_country_code: any;
       // Same currency
             this.$recipient_amount = $sending_amount - $commission_amount;
         }else{
-            if($sending_country_sname == 'rsa' || $reciving_country_sname == 'rsa'){ //South Africa
+            if($sending_country_sname == 'RSA' || $reciving_country_sname == 'RSA'){ //South Africa
               this.$USD_rate=this.setting.filter( (k)=>{
                 if ( k.key=='SA_USD_Rate' ) {
                   return k.value;
@@ -367,14 +378,16 @@ receiving_country_code: any;
 
     this.validationsForm.get( 'receivable_amount' ).setValue( this.$recipient_amount.toFixed( 2 ) );
     localStorage.setItem( 'conversion_rate', this.$USD_rate );
-    console.log( `'commission_amount'=>${$commission_amount},
-                  'sending_amount' => ${$sending_amount},
-                  'recipient_amount'=>${this.$recipient_amount.toFixed(2)},
-                 'sending_currency'=>${$sending_currency},
-            'recipient_currency'=>${$reciving_currency},
-            'commission_currency'=>${$sending_currency},
-            'conversion_rate'=>${this.$USD_rate}
-
+    console.log( `
+    'commission_amount'=>${$commission_amount},
+    'sending_amount' => ${$sending_amount},
+    'sending_currency'=>${$sending_currency},
+    'recipient_amount'=>${this.$recipient_amount.toFixed(2)},
+    'sending_country_sname'=>${$sending_country_sname},
+    'reciving_country_sname'=>${$reciving_country_sname},
+    'recipient_currency'=>${$reciving_currency},
+    'commission_currency'=>${$sending_currency},
+    'conversion_rate'=>${this.$USD_rate}
     `);
   }
 }

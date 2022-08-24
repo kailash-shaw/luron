@@ -40,10 +40,12 @@
               </a></li>
             <li (click)="paymentUrl('fund-send-list')"> <a>
 
-                <p><img src="/assets/images/icon3.jpg"></p>View Fund Transfers
+                <p><img src="/assets/images/icon3.jpg"></p>View Fund Transfers <span>ZAR
+                  {{ dashboardData.cash_send }}</span>
               </a></li>
             <li (click)="paymentUrl('fund-received-list')"><a>
-                <p><img src="/assets/images/icon4.jpg"></p>View Fund Receipts
+                <p><img src="/assets/images/icon4.jpg"></p>View Fund Receipts <span>ZAR
+                  {{ dashboardData.cash_receive }}</span>
               </a></li>
 
 
