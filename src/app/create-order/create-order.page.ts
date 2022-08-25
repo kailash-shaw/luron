@@ -226,8 +226,6 @@ receiving_country_code: any;
              } );
 
         this.platformCommissionDefault=parseFloat( this.platformCommissionDefault[0].value );
-
-        console.log( 'this.platformCommissionDefault', this.platformCommissionDefault );
         this.validationsForm.get('commission_percentage').setValue(this.platformCommissionDefault);
 
       }
@@ -294,6 +292,9 @@ receiving_country_code: any;
 
     //console.log( e.detail.value );
 
+
+
+    this.getCommissionRate();
     this.calculations();
   }
 
@@ -351,8 +352,10 @@ receiving_country_code: any;
     if ( !this.$currency_convert ) {
       // Same currency
             this.$recipient_amount = $sending_amount - $commission_amount;
-        }else{
-            if($sending_country_sname == 'RSA' || $reciving_country_sname == 'RSA'){ //South Africa
+    } else {
+      if ( $sending_country_sname==$reciving_country_sname ) {
+        this.$USD_rate=this.platformCommissionDefault;
+       }else if($sending_country_sname == 'RSA' || $reciving_country_sname == 'RSA'){ //South Africa
               this.$USD_rate=this.setting.filter( (k)=>{
                 if ( k.key=='SA_USD_Rate' ) {
                   return k.value;
@@ -380,6 +383,9 @@ receiving_country_code: any;
     }
 
     this.validationsForm.get( 'receivable_amount' ).setValue( this.$recipient_amount.toFixed( 2 ) );
+
+    console.log('this.$USD_rate ',this.$USD_rate );
+    // this.validationsForm.get( 'conversion_rate' ).setValue( this.$USD_rate );
     localStorage.setItem( 'conversion_rate', this.$USD_rate );
     console.log( `
     'commission_amount'=>${$commission_amount},
@@ -393,4 +399,70 @@ receiving_country_code: any;
     'conversion_rate'=>${this.$USD_rate}
     `);
   }
+
+
+  getCommissionRate(){
+
+       this.platformCommissionDefault = this.setting.filter( ( k ) => {
+                if ( k.key=='platform_commission' ) {
+                  return k.value;
+                };
+
+        } );
+
+      const  $sending_country_sname = this.sending_country_code;
+    const $reciving_country_sname=this.receiving_country_code;
+
+    console.log( ` $sending_country_sname=> ${$sending_country_sname},
+    $reciving_country_sname=>${$reciving_country_sname} `);
+
+        if($sending_country_sname == 'RSA' && ($reciving_country_sname == 'ZW' || $reciving_country_sname == 'ZM')){
+           this.platformCommissionDefault = this.setting.filter( ( k ) => {
+                if ( k.key=='SA_to_ZIM/ZAM_commission' ) {
+                  return k.value;
+                };
+
+        } );
+
+
+        } else if($sending_country_sname == 'ZW' && $reciving_country_sname == 'RSA'){
+          this.platformCommissionDefault = this.setting.filter( ( k ) => {
+                if ( k.key=='ZIM_to_SA_commission' ) {
+                  return k.value;
+                };
+
+           } );
+
+        } else if($sending_country_sname == 'ZM' && $reciving_country_sname == 'RSA'){
+          this.platformCommissionDefault = this.setting.filter( ( k ) => {
+                if ( k.key=='ZAM_to_SA_commission' ) {
+                  return k.value;
+                };
+
+          } );
+
+        } else if($sending_country_sname == 'ZW' &&  $reciving_country_sname == 'ZM'){
+          this.platformCommissionDefault = this.setting.filter( ( k ) => {
+                if ( k.key=='ZIM_to_ZAM_commission' ) {
+                  return k.value;
+                };
+
+          } );
+
+
+        } else if($sending_country_sname == 'ZM' &&  $reciving_country_sname == 'ZW'){
+          this.platformCommissionDefault = this.setting.filter( ( k ) => {
+                if ( k.key=='ZAM_to_ZIM_commission' ) {
+                  return k.value;
+                };
+
+          } );
+
+
+        }
+
+         this.platformCommissionDefault=parseFloat( this.platformCommissionDefault[0].value );
+        console.log( 'this.platformCommissionDefault', this.platformCommissionDefault );
+        this.validationsForm.get('commission_percentage').setValue(this.platformCommissionDefault);
+    }
 }

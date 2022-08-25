@@ -151,21 +151,21 @@ this.loginErr.color = 'danger';
     // this.platformCommission=parseFloat(this.platformCommission);
 
 
-        this.updateInput();
+        this.updateInput(type);
 
 
     setTimeout(() => {
-    this.updateInput();
+    this.updateInput(type);
     }, 500);
 
 
   }
 
-  updateInput(){
+  updateInput(type){
     const  sendAmount=this.validationsForm.get('send_amount').value;
     const receiveAmount=this.validationsForm.get('receive_amount').value;
-
-    if(receiveAmount>sendAmount){
+    const  expensiveAmount=this.validationsForm.get('expence_amount').value;
+    if((receiveAmount>sendAmount)||(expensiveAmount>sendAmount)){
           this.loginErr.color = 'danger';
           this.loginErr.errStatus = true;
           this.loginErr.msg = 'The sending amount should be less than or equal to receiving amount.';
@@ -173,10 +173,14 @@ this.loginErr.color = 'danger';
     }else{
         this.loginErr.errStatus = false;
           this.loginErr.msg = '';
-          // this.validationsForm.valid=false;
     }
-    this.receivableAmount=(sendAmount-receiveAmount).toFixed(2);
-    this.validationsForm.get('expence_amount').setValue(this.receivableAmount);
+    if (type=='receive_amount') {
+      this.receivableAmount=(sendAmount-receiveAmount).toFixed(2);
+      this.validationsForm.get('expence_amount').setValue(this.receivableAmount);
+    } else if ( type=='expence_amount' ) {
+       this.receivableAmount=(sendAmount-expensiveAmount).toFixed(2);
+      this.validationsForm.get('receive_amount').setValue(this.receivableAmount);
+    }
     }
 
 

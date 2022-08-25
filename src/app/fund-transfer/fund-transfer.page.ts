@@ -156,7 +156,7 @@ export class FundTransferPage implements OnInit {
 
 
   selectNumber( event: any ) {
-    this.validationsForm.get( 'fund_amount' ).setValue( 0 );
+    this.validationsForm.get( 'fund_amount' ).setValue( '' );
   }
 
 

@@ -2,15 +2,15 @@
   <div class="crear-order">
 
     <p class="logo"><img src="/assets/images/logo.png"></p>
-    <h1>Fund Send Lists</h1>
+    <h1>Fund Sent</h1>
     <div class="forminner recive">
 
 
       <ion-item *ngFor="let data of receivedData;let i = index;">
-        <ion-row class="row" (click)="transferDetails(data.id)">
+        <ion-row class="row">
 
           <ion-col size="5">
-            <strong> From </strong>
+            <strong> To </strong>
 
           </ion-col>
           <ion-col size="7">

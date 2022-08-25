@@ -7,22 +7,14 @@
 
 
       <ion-item *ngFor="let data of receivedData;let i = index;">
-        <ion-row class="row" (click)="transferDetails(data.id)">
-          <!-- <ion-col size="5">
-        <strong> SL#</strong>
-
-      </ion-col>
-      <ion-col size="7">
-        {{ i+1  }}
-      </ion-col> -->
-
+        <ion-row class="row">
 
           <ion-col size="5">
             <strong> From </strong>
 
           </ion-col>
           <ion-col size="7">
-            {{ data.recipient_agent.first_name }} {{ data.recipient_agent.last_name }}
+            {{ data.sender_agent.first_name }} {{ data.sender_agent.last_name }}
           </ion-col>
 
 
@@ -31,7 +23,7 @@
 
           </ion-col>
           <ion-col size="7">
-            {{ data.recipient_agent.branch.name }}
+            {{ data.sender_agent.branch.name }}
           </ion-col>
 
 

@@ -18,7 +18,7 @@ export class ListAllFundPage implements OnInit {
   };
 
 apiUrl = 'agent/close-order';
-transferList='agent/list-fund-transfer';
+transferList='agent/list-fund-transfer?type=receive&status=pending';
 
   receivedData: any=[];
   constructor(

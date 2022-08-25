@@ -49,11 +49,4 @@ transferList='agent/list-fund-transfer?type=send';
     this.router.navigate( ['/dashboard'] );
   }
 
-  async transferDetails(id: any) {
-    console.log(id);
-    this.router.navigate( [`/fund-transfer-details/${id}`] );
-    // this.router.navigate( ['/dashboard'] );
-  }
-
-
 }

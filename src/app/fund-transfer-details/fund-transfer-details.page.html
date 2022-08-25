@@ -11,7 +11,7 @@
 
           </ion-col>
           <ion-col size="7">
-            {{ data.recipient_agent.first_name }} {{ data.recipient_agent.last_name }}
+            {{ data.sender_agent.first_name }} {{ data.sender_agent.last_name }}
           </ion-col>
 
 
@@ -20,7 +20,7 @@
 
           </ion-col>
           <ion-col size="7">
-            {{ data.recipient_agent.branch.name }}
+            {{ data.sender_agent.branch.name }}
           </ion-col>
 
 
@@ -46,7 +46,7 @@
       <span *ngIf="transferData.length==0">No data found.</span>
     </div>
 
-    <h1>Fund received</h1>
+    <h1>Fund Receive</h1>
     <ion-label [color]="loginErr.color" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
     <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
       <div class="forminner">
@@ -56,8 +56,8 @@
         <ion-item>
           <ion-label position="floating">Net Fund Received </ion-label>
           <ion-input type="number" formControlName="receive_amount" min="0" required
-            (keypress)="keypressInput($event,'price_to_send')" (keydown)="keypressInput($event,'price_to_send')"
-            (keyup)="keypressInput($event,'price_to_send')" (change)="keypressInput($event,'price_to_send')">
+            (keypress)="keypressInput($event,'receive_amount')" (keydown)="keypressInput($event,'receive_amount')"
+            (keyup)="keypressInput($event,'receive_amount')" (change)="keypressInput($event,'receive_amount')">
           </ion-input>
 
         </ion-item>
@@ -81,7 +81,9 @@
           </ion-input>
 
 
-          <ion-input type="number" formControlName="expence_amount" min="0">
+          <ion-input type="number" formControlName="expence_amount" min="0" required
+            (keypress)="keypressInput($event,'expence_amount')" (keydown)="keypressInput($event,'expence_amount')"
+            (keyup)="keypressInput($event,'expence_amount')" (change)="keypressInput($event,'expence_amount')">
           </ion-input>
 
         </ion-item>
