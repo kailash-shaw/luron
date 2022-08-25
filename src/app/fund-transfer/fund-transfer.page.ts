@@ -76,10 +76,7 @@ export class FundTransferPage implements OnInit {
 
 
       notes: new FormControl(
-        '',
-        Validators.compose( [
-          Validators.required
-        ] )
+        ''
       ),
 
 

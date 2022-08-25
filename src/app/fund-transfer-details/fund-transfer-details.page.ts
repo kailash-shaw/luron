@@ -73,10 +73,7 @@ validationsForm: FormGroup;
         ] )
       ),
       notes: new FormControl(
-        '',
-        Validators.compose( [
-          Validators.required
-        ] )
+        ''
       ),
 
 
