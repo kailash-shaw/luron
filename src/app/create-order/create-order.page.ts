@@ -349,20 +349,14 @@ receiving_country_code: any;
       this.$commission = $sending_amount * (this.$commission/100);
     const $commission_amount=parseFloat( this.$commission );
 
+    console.log('352',$commission_amount);
+
     if ( !this.$currency_convert ) {
       // Same currency
-            this.$recipient_amount = $sending_amount - $commission_amount;
+      this.$recipient_amount=$sending_amount-$commission_amount;
+      console.log('this.$recipient_amount_357',this.$recipient_amount);
     } else {
-      if ( $sending_country_sname==$reciving_country_sname ) {
-        this.$USD_rate=this.setting.filter( ( k ) => {
-                if ( k.key=='platform_commission' ) {
-                  return k.value;
-                };
-
-             } );
-
-        this.$USD_rate=parseFloat( this.$USD_rate[0].value );
-       }else if($sending_country_sname == 'RSA' || $reciving_country_sname == 'RSA'){ //South Africa
+      if($sending_country_sname == 'RSA' || $reciving_country_sname == 'RSA'){
               this.$USD_rate=this.setting.filter( (k)=>{
                 if ( k.key=='SA_USD_Rate' ) {
                   return k.value;
@@ -381,7 +375,8 @@ receiving_country_code: any;
               this.$USD_rate=parseFloat(this.$USD_rate[0].value);
 
             }
-            this.$recipient_amount = $sending_amount - $commission_amount;
+      this.$recipient_amount=$sending_amount-$commission_amount;
+
             if($sending_currency == 'zar'){
                 this.$recipient_amount = this.$recipient_amount / this.$USD_rate;
             }else{
@@ -423,7 +418,19 @@ receiving_country_code: any;
     console.log( ` $sending_country_sname=> ${$sending_country_sname},
     $reciving_country_sname=>${$reciving_country_sname} `);
 
-        if($sending_country_sname == 'RSA' && ($reciving_country_sname == 'ZW' || $reciving_country_sname == 'ZM')){
+
+
+    if ( $sending_country_sname==$reciving_country_sname ) {
+        this.platformCommissionDefault=this.setting.filter( ( k ) => {
+                if ( k.key=='platform_commission' ) {
+                  return k.value;
+                };
+
+             } );
+
+        this.platformCommissionDefault=parseFloat( this.platformCommissionDefault[0].value );
+
+       }else if($sending_country_sname == 'RSA' && ($reciving_country_sname == 'ZW' || $reciving_country_sname == 'ZM')){
            this.platformCommissionDefault = this.setting.filter( ( k ) => {
                 if ( k.key=='SA_to_ZIM/ZAM_commission' ) {
                   return k.value;
