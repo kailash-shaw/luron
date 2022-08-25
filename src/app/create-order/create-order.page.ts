@@ -354,7 +354,14 @@ receiving_country_code: any;
             this.$recipient_amount = $sending_amount - $commission_amount;
     } else {
       if ( $sending_country_sname==$reciving_country_sname ) {
-        this.$USD_rate=this.platformCommissionDefault;
+        this.$USD_rate=this.setting.filter( ( k ) => {
+                if ( k.key=='platform_commission' ) {
+                  return k.value;
+                };
+
+             } );
+
+        this.$USD_rate=parseFloat( this.$USD_rate[0].value );
        }else if($sending_country_sname == 'RSA' || $reciving_country_sname == 'RSA'){ //South Africa
               this.$USD_rate=this.setting.filter( (k)=>{
                 if ( k.key=='SA_USD_Rate' ) {
