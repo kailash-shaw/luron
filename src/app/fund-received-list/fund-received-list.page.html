@@ -32,7 +32,7 @@
             <strong>Amount</strong>
           </ion-col>
           <ion-col size="7">
-            ZAR {{ data.send_amount }}
+            {{ (data.receive_amount)?'ZAR '+data.receive_amount:'No received' }}
           </ion-col>
           <ion-col size="5">
 

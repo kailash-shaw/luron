@@ -19,7 +19,7 @@ export class FundReceivedListPage implements OnInit {
     msg: ''
   };
 apiUrl = 'agent/close-order';
-transferList='agent/list-fund-transfer?type=receive';
+transferList='agent/list-fund-transfer?type=receive&status=received';
 
   receivedData: any=[];
   constructor( private router: Router,
