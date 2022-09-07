@@ -53,6 +53,7 @@ receiving_country_code: any;
   $USD_rate: any;
   $recipient_amount: any=0;
   platformCommissionDefault: any=0;
+
   constructor(
 
     public api: ApiService,
@@ -258,7 +259,9 @@ receiving_country_code: any;
 
   updateInput() {
 
-    const priceToSend=this.validationsForm.get('price_to_send').value;
+    const priceToSend=this.validationsForm.get( 'price_to_send' ).value;
+
+    console.log(`ffffffffffffffff`,(priceToSend-((this.platformCommission/100)*priceToSend)).toFixed(2));
     /*this.receivableAmount=(priceToSend-((this.platformCommission/100)*priceToSend)).toFixed(2);
     this.validationsForm.get('receivable_amount').setValue(this.receivableAmount);*/
 
@@ -340,20 +343,58 @@ receiving_country_code: any;
        const  $sending_amount = parseFloat(this.validationsForm.get('price_to_send').value);
        this.$commission = parseFloat(this.validationsForm.get('commission_percentage').value);
        const  $sending_country_sname = this.sending_country_code;
-       const  $reciving_country_sname = this.receiving_country_code;
+    const $reciving_country_sname=this.receiving_country_code;
 
-      if($sending_currency != $reciving_currency){
+
+   if($sending_currency != $reciving_currency){
             this.$currency_convert = true;
       }
 
-      this.$commission = $sending_amount * (this.$commission/100);
-    const $commission_amount=parseFloat( this.$commission );
+
+
+/***:- for backend commission rate, no change in frontend -:***/
+    if($sending_currency =='usd' ||$reciving_currency=='usd'){
+            if($sending_country_sname == 'RSA' || $reciving_country_sname == 'RSA'){
+              this.$USD_rate=this.setting.filter( (k)=>{
+                if ( k.key=='SA_USD_Rate' ) {
+                  return k.value;
+                };
+
+              } );
+              this.$USD_rate=parseFloat(this.$USD_rate[0].value);
+            } else{
+             this.$USD_rate=this.setting.filter( ( k ) => {
+                if ( k.key=='ZIM/ZAM_USD_Rate' ) {
+                  return k.value;
+                };
+
+             } );
+
+              this.$USD_rate=parseFloat(this.$USD_rate[0].value);
+
+            }
+      }
+
+
+
+      // this.$commission = ($sending_amount * (this.$commission/100)).toFixed(2);
+    const $commission_amount= this.$commission ;
 
     console.log('352',$commission_amount);
 
     if ( !this.$currency_convert ) {
       // Same currency
-      this.$recipient_amount=$sending_amount-$commission_amount;
+      // this.$recipient_amount=$sending_amount-$commission_amount;
+
+
+
+    this.$recipient_amount=($sending_amount/((100+$commission_amount)/100)).toFixed(2);
+
+
+
+
+
+
       console.log('this.$recipient_amount_357',this.$recipient_amount);
     } else {
       if($sending_country_sname == 'RSA' || $reciving_country_sname == 'RSA'){
@@ -375,16 +416,19 @@ receiving_country_code: any;
               this.$USD_rate=parseFloat(this.$USD_rate[0].value);
 
             }
-      this.$recipient_amount=$sending_amount-$commission_amount;
+      // this.$recipient_amount=$sending_amount-$commission_amount;
+
+      // this.$recipient_amount=($sending_amount-(($commission_amount/100)*$sending_amount)).toFixed(2);
+      this.$recipient_amount=( $sending_amount/( ( 100+$commission_amount )/100 ) );
 
             if($sending_currency == 'zar'){
-                this.$recipient_amount = this.$recipient_amount / this.$USD_rate;
+                this.$recipient_amount = (this.$recipient_amount / this.$USD_rate).toFixed(2);
             }else{
-                this.$recipient_amount = this.$recipient_amount * this.$USD_rate;
+                this.$recipient_amount = (this.$recipient_amount * this.$USD_rate).toFixed(2);
             }
     }
 
-    this.validationsForm.get( 'receivable_amount' ).setValue( this.$recipient_amount.toFixed( 2 ) );
+    this.validationsForm.get( 'receivable_amount' ).setValue( this.$recipient_amount );
 
     console.log('this.$USD_rate ',this.$USD_rate );
     // this.validationsForm.get( 'conversion_rate' ).setValue( this.$USD_rate );
@@ -393,7 +437,7 @@ receiving_country_code: any;
     'commission_amount'=>${$commission_amount},
     'sending_amount' => ${$sending_amount},
     'sending_currency'=>${$sending_currency},
-    'recipient_amount'=>${this.$recipient_amount.toFixed(2)},
+    'recipient_amount'=>${this.$recipient_amount},
     'sending_country_sname'=>${$sending_country_sname},
     'reciving_country_sname'=>${$reciving_country_sname},
     'recipient_currency'=>${$reciving_currency},
