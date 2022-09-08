@@ -10,11 +10,17 @@ export class HelperService {
   validationMessage() {
     return {
       /***:- add inspection validation-:***/
+      reason: [
+        { type: 'required', message: 'Please select the cash payout reason.' },
+      ],
       expence_amount: [
         { type: 'required', message: 'Please enter the expenses amount.' },
       ],
       receive_amount: [
         { type: 'required', message: 'Please enter the received amount.' },
+      ],
+      paid_amount: [
+        { type: 'required', message: 'Please enter the cash payout amount.' },
       ],
       fund_amount: [
         { type: 'required', message: 'Please enter the price to be send.' },

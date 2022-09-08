@@ -67,7 +67,7 @@ export class FundTransferPage implements OnInit {
         ] )
       ),
 
-      fund_amount: new FormControl(
+      paid_amount: new FormControl(
         0,
         Validators.compose( [
           Validators.required
@@ -153,7 +153,7 @@ export class FundTransferPage implements OnInit {
 
 
   selectNumber( event: any ) {
-    this.validationsForm.get( 'fund_amount' ).setValue( '' );
+    this.validationsForm.get( 'paid_amount' ).setValue('');
   }
 
 

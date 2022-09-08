@@ -48,6 +48,11 @@
                   {{ dashboardData.cash_receive }}</span>
               </a></li>
 
+            <li (click)="paymentUrl('fund-received-list')"><a>
+                <p><img src="/assets/images/view-fund-receipts.jpg"></p>View All Cash Payout <span>ZAR
+                  {{ dashboardData.cash_receive }}</span>
+              </a></li>
+
 
 
           </ul>
@@ -63,7 +68,8 @@
 <ion-footer collapse="fade">
   <div id="footer">
     <ul>
-      <li><a (click)="dashboardRedirection('create-order')">Create order</a></li>
+      <li><a (click)="dashboardRedirection('create-order')">Create Order</a></li>
+      <li><a (click)="dashboardRedirection('cash-payout')">Cash Payout</a></li>
       <li><a (click)="dashboardRedirection('receiver-information')">Make Payout</a></li>
     </ul>
   </div>

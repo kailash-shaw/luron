@@ -88,7 +88,15 @@ const routes: Routes = [
   {
     path: 'fund-received-confirmations',
     loadChildren: () => import('./fund-received-confirmations/fund-received-confirmations.module').then( m => m.FundReceivedConfirmationsPageModule)
+  },  {
+    path: 'cash-payout',
+    loadChildren: () => import('./cash-payout/cash-payout.module').then( m => m.CashPayoutPageModule)
   },
+  {
+    path: 'cash-payout-confirmation',
+    loadChildren: () => import('./cash-payout-confirmation/cash-payout-confirmation.module').then( m => m.CashPayoutConfirmationPageModule)
+  },
+
 
 
 ];
