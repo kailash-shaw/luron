@@ -1,0 +1,41 @@
+<ion-content>
+  <div class="crear-order">
+
+    <p class="logo"><img src="/assets/images/logo.png"></p>
+    <h1>Pending Amount</h1>
+
+    <!-- <div class="forminner recive"> -->
+    <div class="information2" *ngFor="let data of receivedData;let i = index;">
+
+
+      <div class="information">
+        <h3>Sender Information</h3>
+        <div class="infodiv">
+          <p>Name : {{ data.sender_name }}</p>
+          <p>Phone No. : {{ data.sender_contact_no }}</p>
+          <!-- <p>Address. : {{ data.sender_address }}</p> -->
+          <!-- <p>Amount to Send: ZAR {{ data.price_to_send }}</p> -->
+
+        </div>
+      </div>
+      <div class="information">
+        <h3>Receiver Information</h3>
+        <div class="infodiv">
+          <p>Name : {{ data.recipient_name }}</p>
+          <p>Phone : {{ data.recipient_contact_no }}</p>
+          <p>Receiver ID . : {{ data.recipient_passport }}</p>
+        </div>
+      </div>
+      <div class="amountreceive">Amount Receivable :<span>ZAR {{ data.price_to_send }}</span> </div>
+
+
+      <span *ngIf="receivedData.length==0">No data found.</span>
+    </div>
+    <!-- </div> -->
+    <div class="back"><a routerLink="/dashboard" routerDirection="root"><i class="fa fa-arrow-left"
+          aria-hidden="true"></i>
+        Back </a>
+    </div>
+
+  </div>
+</ion-content>

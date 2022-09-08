@@ -1,0 +1,59 @@
+<ion-content>
+  <div class="crear-order">
+
+    <p class="logo"><img src="/assets/images/logo.png"></p>
+    <h1>Cash Payout</h1>
+    <small><b>List of Expenses (Last 90 days).</b></small>
+    <div class="forminner recive">
+
+
+      <ion-item *ngFor="let data of receivedData;let i = index;">
+        <ion-row class="row">
+
+          <ion-col size="5">
+            <strong> Reason </strong>
+
+          </ion-col>
+          <ion-col size="7">
+            {{ data.expense_for }}
+          </ion-col>
+          <ion-col size="5">
+            <strong> Amount </strong>
+
+          </ion-col>
+          <ion-col size="7">
+            ZAR {{ data.amount }}
+          </ion-col>
+
+          <ion-col size="5">
+
+            <strong>Date</strong>
+          </ion-col>
+          <ion-col size="7">
+
+            {{ data.created_at |date }}
+          </ion-col>
+
+          <ion-col size="5">
+            <strong> Notes</strong>
+
+          </ion-col>
+          <ion-col size="7">
+            {{ data.note }}
+          </ion-col>
+
+
+
+        </ion-row>
+
+      </ion-item>
+      <span *ngIf="receivedData.length==0">No data found.</span>
+    </div>
+
+    <div class="back"><a routerLink="/dashboard" routerDirection="root"><i class="fa fa-arrow-left"
+          aria-hidden="true"></i>
+        Back </a>
+    </div>
+
+  </div>
+</ion-content>

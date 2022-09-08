@@ -1,0 +1,20 @@
+.forminner {
+  background-color: #ffff;
+  overflow: scroll;
+}
+ion-item {
+  padding-bottom: 5px;
+  padding-top: 10px;
+  --border: none !important;
+  ion-row.row {
+    padding-top: 10px;
+    padding-bottom: 20px !important;
+    border-bottom: dotted 1px;
+  }
+  ion-col {
+    padding-top: 5px;
+  }
+}
+.crear-order {
+  height: -webkit-fill-available !important;
+}

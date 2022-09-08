@@ -22,8 +22,8 @@ res: any;
     color: 'danger'
   };
   apiUrl='agent/add-expense';
-
-  totalCashBalance: any=100;
+  cashInUrl = 'agent/cash-flow';
+  totalCashBalance: any=0;
 
   validationsForm: FormGroup;
 
@@ -39,7 +39,7 @@ res: any;
 
   async ngOnInit() {
     await this.load();
-    // await this.getAgentList();
+    await this.getCashBalance();
   }
 
   async load() {
@@ -68,6 +68,20 @@ res: any;
 
   }
 
+
+
+
+    /***:- get all dashboard data -:***/
+ async getCashBalance(){
+    this.api.authApiGetData(this.cashInUrl,true).then( async (sett: any)=>{
+      if(sett.success){
+        this.totalCashBalance= sett.data.cash_balance;
+        // console.log('this.dashboardData',this.dashboardData,this.dashboardData.cash_balance);
+      }
+    }).catch((err)=>{
+      console.log(err);
+    });
+ }
 
 
   /***:- close the order -:***/

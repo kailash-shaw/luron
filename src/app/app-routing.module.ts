@@ -96,6 +96,14 @@ const routes: Routes = [
     path: 'cash-payout-confirmation',
     loadChildren: () => import('./cash-payout-confirmation/cash-payout-confirmation.module').then( m => m.CashPayoutConfirmationPageModule)
   },
+  {
+    path: 'cash-payout-list',
+    loadChildren: () => import('./cash-payout-list/cash-payout-list.module').then( m => m.CashPayoutListPageModule)
+  },
+  {
+    path: 'pending-amount-list',
+    loadChildren: () => import('./pending-amount-list/pending-amount-list.module').then( m => m.PendingAmountListPageModule)
+  },
 
 
 

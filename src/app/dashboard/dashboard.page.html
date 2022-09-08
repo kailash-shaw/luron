@@ -24,11 +24,11 @@
             <li (click)="paymentUrl('payments/received-payment')"> <a>
                 <p><img src="/assets/images/icon3.jpg"></p>Cash In<span>ZAR {{ dashboardData.cash_in }}</span>
               </a></li>
-            <li><a>
-                <p><img src="/assets/images/icon4.jpg"></p>Customer<span>{{ customerCount }}</span>
+
+            <li (click)="paymentUrl('pending-amount-list')"><a>
+                <p><img src="/assets/images/view-fund-receipts.jpg"></p>Pending Orders <span>ZAR
+                  {{ dashboardData.pending_order_amount }}</span>
               </a></li>
-
-
 
             <li (click)="paymentUrl('fund-transfer')">
               <a>
@@ -48,9 +48,13 @@
                   {{ dashboardData.cash_receive }}</span>
               </a></li>
 
-            <li (click)="paymentUrl('fund-received-list')"><a>
+            <li (click)="paymentUrl('cash-payout-list')"><a>
                 <p><img src="/assets/images/view-fund-receipts.jpg"></p>View All Cash Payout <span>ZAR
-                  {{ dashboardData.cash_receive }}</span>
+                  {{ dashboardData.expense_amount }}</span>
+              </a></li>
+
+            <li><a>
+                <p><img src="/assets/images/icon4.jpg"></p>Customer<span>{{ customerCount }}</span>
               </a></li>
 
 
