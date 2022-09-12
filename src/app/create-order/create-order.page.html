@@ -126,7 +126,8 @@
           <ion-label position="floating">Sending Amount *</ion-label>
           <ion-input (click)="select($event)" type="number" formControlName="price_to_send"
             (keypress)="keypressInput($event,'price_to_send')" (keydown)="keypressInput($event,'price_to_send')"
-            (keyup)="keypressInput($event,'price_to_send')" (change)="keypressInput($event,'price_to_send')">
+            (keyup)="keypressInput($event,'price_to_send')" (change)="keypressInput($event,'price_to_send')"
+            (focusout)="onFocusOutEvent($event)">
           </ion-input>
         </ion-item>
 
