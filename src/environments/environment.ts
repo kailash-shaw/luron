@@ -4,6 +4,7 @@
 
 export const environment = {
   production: false,
+  // url: 'https://luron.co.za/api/'
   url: 'https://luron.karmickdev.com/api/'
 };
 

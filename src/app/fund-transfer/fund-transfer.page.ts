@@ -28,6 +28,11 @@ export class FundTransferPage implements OnInit {
 
   agentListUrl='agents';
 
+    cashInUrl = 'agent/cash-flow';
+  totalCashBalance: any=0;
+
+
+
   setting: any=[];
   agentList: any=[];
   validationsForm: FormGroup;
@@ -56,6 +61,7 @@ export class FundTransferPage implements OnInit {
   async ngOnInit() {
     await this.load();
     await this.getAgentList();
+    await this.getCashBalance();
   }
 
   async load() {
@@ -67,7 +73,7 @@ export class FundTransferPage implements OnInit {
         ] )
       ),
 
-      paid_amount: new FormControl(
+      fund_amount: new FormControl(
         0,
         Validators.compose( [
           Validators.required
@@ -86,6 +92,22 @@ export class FundTransferPage implements OnInit {
 
 
 
+
+    /***:- get all dashboard data -:***/
+ async getCashBalance(){
+    this.api.authApiGetData(this.cashInUrl,true).then( async (sett: any)=>{
+      if(sett.success){
+        this.totalCashBalance= sett.data.cash_balance;
+        // console.log('this.dashboardData',this.dashboardData,this.dashboardData.cash_balance);
+      }
+    }).catch((err)=>{
+      console.log(err);
+    });
+ }
+
+
+
+
   /***:- close the order -:***/
   async onSubmit( values ) {
     console.log( values );
@@ -97,6 +119,13 @@ export class FundTransferPage implements OnInit {
       console.log( values );
       // return false;
     }
+
+      /*if ( values.fund_amount>this.totalCashBalance ) {
+       this.loginErr.errStatus=true;
+          this.loginErr.color='danger';
+      this.loginErr.msg='You don\'t have sufficient cash in hand to carry out the cash payout!!';
+      return false;
+   }*/
 
     await this.api.authApiPostData( this.apiUrl, values, true ).then(
       async ( res: any ) => {

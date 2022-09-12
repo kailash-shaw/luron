@@ -2,7 +2,7 @@
   <div class="crear-order">
 
     <p class="logo"><img src="/assets/images/logo.png"></p>
-    <h1>Cash Payout</h1>
+    <h1>Withdraw Cash</h1>
     <ion-label [color]="loginErr.color" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
     <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
       <div class="forminner">
@@ -12,9 +12,10 @@
           <ion-label position="floating">Reason *</ion-label>
 
           <ion-select placeholder="Select Reason" formControlName="reason">
-            <ion-select-option value="electricity">Electricity</ion-select-option>
-            <ion-select-option value="water">Water</ion-select-option>
-            <ion-select-option value="transport">Transport</ion-select-option>
+            <ion-select-option value="Rent">Rent</ion-select-option>
+            <ion-select-option value="Salary">Salary</ion-select-option>
+            <ion-select-option value="Allowance">Allowance</ion-select-option>
+            <ion-select-option value="Miscellaneous">Miscellaneous</ion-select-option>
           </ion-select>
 
         </ion-item>

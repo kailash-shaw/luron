@@ -340,7 +340,7 @@ receiving_country_code: any;
        this.$currency_convert = false;
         const   $sending_currency = this.validationsForm.get('sending_currency').value ;
         const $reciving_currency = this.validationsForm.get('receiving_currency').value;
-       const  $sending_amount = parseFloat(this.validationsForm.get('price_to_send').value);
+       const  $sending_amount = (this.validationsForm.get('price_to_send').value).toFixed();
        this.$commission = parseFloat(this.validationsForm.get('commission_percentage').value);
        const  $sending_country_sname = this.sending_country_code;
     const $reciving_country_sname=this.receiving_country_code;
@@ -388,7 +388,7 @@ receiving_country_code: any;
 
 
 
-    this.$recipient_amount=($sending_amount/((100+$commission_amount)/100)).toFixed(2);
+    this.$recipient_amount=($sending_amount/((100+$commission_amount)/100)).toFixed();
 
 
 
@@ -427,8 +427,9 @@ receiving_country_code: any;
                 this.$recipient_amount = (this.$recipient_amount * this.$USD_rate).toFixed(2);
             }
     }
-
+    // this.$recipient_amount =parseInt( this.$recipient_amount );
     this.validationsForm.get( 'receivable_amount' ).setValue( this.$recipient_amount );
+    this.validationsForm.get('price_to_send').setValue($sending_amount);
 
     console.log('this.$USD_rate ',this.$USD_rate );
     // this.validationsForm.get( 'conversion_rate' ).setValue( this.$USD_rate );

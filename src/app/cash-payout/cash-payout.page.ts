@@ -88,13 +88,12 @@ res: any;
   async onSubmit( values ) {
     console.log( values );
 
-    if ( values.paid_amount>this.totalCashBalance ) {
+    /*if ( values.paid_amount>this.totalCashBalance ) {
        this.loginErr.errStatus=true;
           this.loginErr.color='danger';
-      this.loginErr.msg='You don\'nt have sufficient balance to cash payout. ';
-      // this.validationsForm.valid=false;
+      this.loginErr.msg='You don\'t have sufficient cash in hand to carry out the cash payout!!';
       return false;
-   }
+   }*/
 
     await this.api.authApiPostData( this.apiUrl, values, true ).then(
       async ( res: any ) => {
