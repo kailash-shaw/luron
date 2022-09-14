@@ -2,7 +2,7 @@
   <div class="confirmorder">
     <div class="confirminner">
       <p class="logo"><img src="/assets/images/logo.png"></p>
-      <h1>RECEIVER INFORMATION</h1>
+      <h1>TRANSACTION DETAILS</h1>
       <ion-label color="danger" *ngIf='loginErr.errStatus'>{{loginErr.msg}}</ion-label>
       <form [formGroup]="validationsForm" (ngSubmit)="onSubmit(validationsForm.value)">
 

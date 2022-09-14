@@ -354,14 +354,15 @@ export class CreateOrderPage implements OnInit {
 
     /***:- for backend commission rate, no change in frontend -:***/
     if ( $sending_currency=='usd'||$reciving_currency=='usd' ) {
-      if ( $sending_country_sname=='RSA'||$reciving_country_sname=='RSA' ) {
+      // if ( $sending_country_sname=='RSA'||$reciving_country_sname=='RSA' ) {
+      if ( $sending_country_sname=='RSA' ) {
         this.$USD_rate=this.setting.filter( ( k ) => {
           if ( k.key=='SA_USD_Rate' ) {
             return k.value;
           };
 
         } );
-        this.$USD_rate=parseInt( `${this.$USD_rate[0].value}` );
+        this.$USD_rate=parseFloat( `${this.$USD_rate[0].value}` );
       } else {
         this.$USD_rate=this.setting.filter( ( k ) => {
           if ( k.key=='ZIM/ZAM_USD_Rate' ) {
@@ -370,7 +371,7 @@ export class CreateOrderPage implements OnInit {
 
         } );
 
-        this.$USD_rate=parseInt( `${this.$USD_rate[0].value}` );
+        this.$USD_rate=parseFloat( `${this.$USD_rate[0].value}` );
 
       }
     }
@@ -382,7 +383,8 @@ export class CreateOrderPage implements OnInit {
       this.$recipient_amount=( $sending_amount/( ( 100+$commission_amount )/100 ) ).toFixed();
 
     } else {
-      if ( $sending_country_sname=='RSA'||$reciving_country_sname=='RSA' ) {
+      // if ( $sending_country_sname=='RSA'||$reciving_country_sname=='RSA' ) {
+      if ( $sending_country_sname=='RSA' ) {
         this.$USD_rate=this.setting.filter( ( k ) => {
           if ( k.key=='SA_USD_Rate' ) {
             return k.value;

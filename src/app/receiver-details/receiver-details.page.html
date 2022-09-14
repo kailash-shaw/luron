@@ -1,7 +1,7 @@
 <ion-content>
   <div class="crear-order">
     <p class="logo"><img src="/assets/images/logo.png"></p>
-    <h1>RECEIVER INFORMATION</h1>
+    <h1>TRANSACTION DETAILS</h1>
 
     <ion-label color="danger" *ngIf='loginErr.errStatus'>
       <strong>{{loginErr.msg}}</strong>
@@ -41,13 +41,13 @@
 
         <div class="verified">
           <input type="checkbox" id="doc" (change)="onChange($event)" value="1">
-          <label for="doc" class="doc"> Document Verified</label>
+          <label for="doc" class="doc"> Documents Verified?</label>
 
         </div>
 
 
 
-        <input type="submit" value="CASHED OUT PAYMENT" class="submitbut" (click)="onSubmit()" [disabled]="!docVerify">
+        <input type="submit" value="PROCESS CASH OUT" class="submitbut" (click)="onSubmit()" [disabled]="!docVerify">
 
 
       </form>

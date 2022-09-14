@@ -2,7 +2,7 @@
   <div class="crear-order">
 
     <p class="logo"><img src="/assets/images/logo.png"></p>
-    <h1>Pending Amount</h1>
+    <h1>Unpaid Order</h1>
 
     <!-- <div class="forminner recive"> -->
     <div class="information2" *ngFor="let data of receivedData;let i = index;">
@@ -26,7 +26,9 @@
           <p>Receiver ID . : {{ data.recipient_passport }}</p>
         </div>
       </div>
-      <div class="amountreceive">Amount Receivable :<span>ZAR {{ data.price_to_send }}</span> </div>
+      <div class="amountreceive">Amount Receivable :<span>{{ data.receiving_currency|uppercase }}
+          {{ data.price_to_send }}</span>
+      </div>
 
 
     </div>
@@ -34,7 +36,7 @@
     <!-- </div> -->
     <div class="back"><a routerLink="/dashboard" routerDirection="root"><i class="fa fa-arrow-left"
           aria-hidden="true"></i>
-        Back </a>
+        Back To Dashboard</a>
     </div>
 
   </div>

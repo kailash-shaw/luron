@@ -26,7 +26,7 @@
               </a></li>
 
             <li (click)="paymentUrl('pending-amount-list')"><a>
-                <p><img src="/assets/images/view-fund-receipts.jpg"></p>Pending Orders <span>ZAR
+                <p><img src="/assets/images/view-fund-receipts.jpg"></p>Unpaid Orders <span>ZAR
                   {{ dashboardData.pending_order_amount }}</span>
               </a></li>
 
@@ -40,11 +40,11 @@
               </a></li>
             <li (click)="paymentUrl('fund-send-list')"> <a>
 
-                <p><img src="/assets/images/view-fund-transfer.jpg"></p>View Fund Transfers <span>ZAR
+                <p><img src="/assets/images/view-fund-transfer.jpg"></p>View Cash Transfer <span>ZAR
                   {{ dashboardData.cash_send }}</span>
               </a></li>
             <li (click)="paymentUrl('fund-received-list')"><a>
-                <p><img src="/assets/images/view-fund-receipts.jpg"></p>View Fund Receipts <span>ZAR
+                <p><img src="/assets/images/view-fund-receipts.jpg"></p>View Transfers Received <span>ZAR
                   {{ dashboardData.cash_receive }}</span>
               </a></li>
 
