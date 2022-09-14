@@ -89,7 +89,7 @@ export class CreateOrderPage implements OnInit {
         ] )
       ),
       sender_contact_no: new FormControl(
-        this.oldFormData.sender_contact_no? this.oldFormData.sender_contact_no:'',
+        this.oldFormData.sender_contact_no? this.oldFormData.sender_contact_no:0,
         Validators.compose( [
           Validators.required
         ] )
@@ -132,7 +132,7 @@ export class CreateOrderPage implements OnInit {
         ] )
       ),
       recipient_contact_no: new FormControl(
-        this.oldFormData.recipient_contact_no? this.oldFormData.recipient_contact_no:'',
+        this.oldFormData.recipient_contact_no? this.oldFormData.recipient_contact_no:0,
         Validators.compose( [
           Validators.required
         ] )
@@ -261,7 +261,7 @@ export class CreateOrderPage implements OnInit {
 
     const priceToSend=this.validationsForm.get( 'price_to_send' ).value;
 
-    console.log( `ffffffffffffffff`, ( priceToSend-( ( this.platformCommission/100 )*priceToSend ) ).toFixed( 2 ) );
+    //console.log( `ffffffffffffffff`, ( priceToSend-( ( this.platformCommission/100 )*priceToSend ) ).toFixed( 2 ) );
     /*this.receivableAmount=(priceToSend-((this.platformCommission/100)*priceToSend)).toFixed(2);
     this.validationsForm.get('receivable_amount').setValue(this.receivableAmount);*/
 
@@ -316,8 +316,9 @@ export class CreateOrderPage implements OnInit {
 
     this.calculations();
   }
-  selectNumber( event: any ) {
-    this.validationsForm.get( 'sender_contact_no' ).setValue( 0 );
+
+  selectContactNumber( event: any, fieldName ) {
+    this.validationsForm.get( `${fieldName}` ).setValue( 0 );
   }
 
   changeReceivingCurrency( e ) {
