@@ -29,15 +29,15 @@
           </ng-container>
         </div>
 
-
+        <button type="submit" class="loginbutton" [disabled]="!validationsForm.valid">LOGIN</button>
         <div class="forgotpass">
-          <div><input type="checkbox" formControlName="rememberMe" id="remember"> <label class="remember-me"
+          <!-- <div><input type="checkbox" formControlName="rememberMe" id="remember"> <label class="remember-me"
               for="remember">
               Remember
-              me</label></div>
+              me</label></div> -->
           <div><a routerLink="/forgot-password" routerDirection="forward">Forgot Password</a></div>
         </div>
-        <button type="submit" class="loginbutton" [disabled]="!validationsForm.valid">LOGIN</button>
+
       </form>
     </div>
   </div>

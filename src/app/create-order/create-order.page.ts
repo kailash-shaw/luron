@@ -78,6 +78,11 @@ export class CreateOrderPage implements OnInit {
     this.agent=localStorage.getItem( 'agent' )? localStorage.getItem( 'agent' ):'';
     this.branch_id=localStorage.getItem( 'branch_id' )? localStorage.getItem( 'branch_id' ):'';
     this.agent_id=localStorage.getItem( 'agent_id' )? localStorage.getItem( 'agent_id' ):'';
+
+    if ( this.agent_id!=='' ) {
+      await this.getAgentList( this.oldFormData.recipient_agent_id );
+    }
+
   }
 
   async load() {
@@ -163,6 +168,8 @@ export class CreateOrderPage implements OnInit {
   async onSubmit( values ) {
     console.log( values );
     values.amount_receive=values.receivable_amount;
+    values.recipient_contact_no=`0${values.recipient_contact_no}`;
+    values.sender_contact_no=`0${values.sender_contact_no}`;
     values.conversion_rate=localStorage.getItem( 'conversion_rate' );
 
 

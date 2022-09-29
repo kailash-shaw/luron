@@ -2,10 +2,10 @@
 // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-export const environment = {
+export const environment={
   production: false,
-  // url: 'https://luron.co.za/api/'
-  url: 'https://luron.karmickdev.com/api/'
+  // url: 'https://luron.karmickdev.com/api/'
+  url: 'https://luron.co.za/api/'
 };
 
 /*
