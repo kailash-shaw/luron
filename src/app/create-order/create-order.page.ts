@@ -53,7 +53,7 @@ export class CreateOrderPage implements OnInit {
   $USD_rate: any;
   $recipient_amount: any=0;
   platformCommissionDefault: any=0;
-
+  showOrderTypeDetails=false;
   constructor(
 
     public api: ApiService,
@@ -78,6 +78,7 @@ export class CreateOrderPage implements OnInit {
     this.agent=localStorage.getItem( 'agent' )? localStorage.getItem( 'agent' ):'';
     this.branch_id=localStorage.getItem( 'branch_id' )? localStorage.getItem( 'branch_id' ):'';
     this.agent_id=localStorage.getItem( 'agent_id' )? localStorage.getItem( 'agent_id' ):'';
+    if ( localStorage.getItem( 'order_type' ) ) { this.showOrderTypeDetails=localStorage.getItem( 'order_type' )=='banking'? true:false; }
 
     if ( this.agent_id!=='' ) {
       await this.getAgentList( this.oldFormData.recipient_agent_id );
@@ -128,6 +129,18 @@ export class CreateOrderPage implements OnInit {
         this.oldFormData.receivable_amount? this.oldFormData.receivable_amount:this.receivableAmount,
         Validators.compose( [
           Validators.required
+        ] )
+      ),
+      order_type: new FormControl(
+        this.oldFormData.order_type? this.oldFormData.order_type:'normal',
+        Validators.compose( [
+          Validators.required
+        ] )
+      ),
+      order_type_details: new FormControl(
+        this.oldFormData.order_type_details? this.oldFormData.order_type_details:'',
+        Validators.compose( [
+          // Validators.required
         ] )
       ),
       recipient_name: new FormControl(
@@ -331,10 +344,21 @@ export class CreateOrderPage implements OnInit {
   changeReceivingCurrency( e ) {
 
     console.log( e.target.value );
+    if ( e.target.value=='normal'||e.target.value=='banking' ) {
+      this.validationsForm.get( 'order_type_details' ).setValue( '' );
+      if ( e.target.value=='normal' ) {
+        this.showOrderTypeDetails=false;
+      } else {
+        this.showOrderTypeDetails=true;
+
+      }
+    }
 
     this.calculations();
 
   }
+
+
   changeSendingCurrency( e ) {
 
     console.log( e.target.value );
@@ -362,7 +386,26 @@ export class CreateOrderPage implements OnInit {
 
     /***:- for backend commission rate, no change in frontend -:***/
     if ( $sending_currency=='usd'||$reciving_currency=='usd' ) {
-      // if ( $sending_country_sname=='RSA'||$reciving_country_sname=='RSA' ) {
+
+      /*  if ( $sending_country_sname=='RSA'&&$reciving_country_sname=='RSA' ) {
+          this.$USD_rate=this.setting.filter( ( k ) => {
+            if ( k.key=='SA_USD_Rate' ) {
+              return k.value;
+            };
+
+          } );
+          this.$USD_rate=( `${this.$USD_rate[0].value}` );
+        } else {
+          this.$USD_rate=this.setting.filter( ( k ) => {
+            if ( k.key=='ZIM/ZAM_USD_Rate' ) {
+              return k.value;
+            };
+
+          } );
+
+          this.$USD_rate=( `${this.$USD_rate[0].value}` );
+
+        }*/
       if ( $sending_country_sname=='RSA'&&$reciving_country_sname=='RSA' ) {
         this.$USD_rate=this.setting.filter( ( k ) => {
           if ( k.key=='SA_USD_Rate' ) {
@@ -370,25 +413,58 @@ export class CreateOrderPage implements OnInit {
           };
 
         } );
-        this.$USD_rate=( `${this.$USD_rate[0].value}` );
+        this.$USD_rate=( this.$USD_rate[0].value );
       } else {
-        this.$USD_rate=this.setting.filter( ( k ) => {
-          if ( k.key=='ZIM/ZAM_USD_Rate' ) {
-            return k.value;
-          };
 
-        } );
+        if ( $sending_country_sname==='RSA'&&( $reciving_country_sname==='ZW'||$reciving_country_sname==='ZM' ) ) {
 
-        this.$USD_rate=( `${this.$USD_rate[0].value}` );
+          if ( $sending_currency=='zar'&&$reciving_currency=='usd' ) {
+            this.$USD_rate=this.setting.filter( ( k ) => {
+              if ( k.key=='SA_USD_Rate' ) {
+                return k.value;
+              };
+
+            } );
+
+            this.$USD_rate=( this.$USD_rate[0].value );
+          } else {
+            this.$USD_rate=this.setting.filter( ( k ) => {
+              if ( k.key=='ZIM/ZAM_USD_Rate' ) {
+                return k.value;
+              };
+
+            } );
+
+            this.$USD_rate=( this.$USD_rate[0].value );
+          }
+
+
+        } else {
+
+          this.$USD_rate=this.setting.filter( ( k ) => {
+            if ( k.key=='ZIM/ZAM_USD_Rate' ) {
+              return k.value;
+            };
+
+          } );
+
+          this.$USD_rate=( this.$USD_rate[0].value );
+        }
+
+
 
       }
     }
+
+
+
+
     // this.$commission = ($sending_amount * (this.$commission/100)).toFixed(2);
     const $commission_amount=this.$commission;
     if ( !this.$currency_convert ) {
       // Same currency
 
-      this.$recipient_amount=( $sending_amount/( ( 100+$commission_amount )/100 ) ).toFixed();
+      this.$recipient_amount=( $sending_amount/( ( 100+$commission_amount )/100 ) ).toFixed( 2 );
 
     } else {
 
@@ -446,9 +522,9 @@ export class CreateOrderPage implements OnInit {
       this.$recipient_amount=( $sending_amount/( ( 100+$commission_amount )/100 ) );
 
       if ( $sending_currency=='zar' ) {
-        this.$recipient_amount=( this.$recipient_amount/this.$USD_rate ).toFixed();
+        this.$recipient_amount=( this.$recipient_amount/this.$USD_rate ).toFixed( 2 );
       } else {
-        this.$recipient_amount=( this.$recipient_amount*this.$USD_rate ).toFixed();
+        this.$recipient_amount=( this.$recipient_amount*this.$USD_rate ).toFixed( 2 );
       }
     }
 
@@ -474,7 +550,7 @@ export class CreateOrderPage implements OnInit {
   onFocusOutEvent( event: any ) {
 
     console.log( event.target.value );
-    this.validationsForm.get( 'price_to_send' ).setValue( ( `${( this.validationsForm.get( 'price_to_send' ).value ).toFixed()}` ) );
+    this.validationsForm.get( 'price_to_send' ).setValue( ( `${( this.validationsForm.get( 'price_to_send' ).value ).toFixed( 2 )}` ) );
   }
 
   getCommissionRate() {

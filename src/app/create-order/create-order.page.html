@@ -163,6 +163,27 @@
             <label class="form-check-label" for="receiving_currency_usd">USD</label>
           </div>
         </ion-item>
+        <ion-item>
+          <!-- <ion-list-header> -->
+          <ion-label>Transfer Type</ion-label>
+          <!-- </ion-list-header> -->
+
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="order_type" id="order_type_normal" value="normal"
+              formControlName="order_type" (change)="changeReceivingCurrency($event)">
+
+            <label class="form-check-label" for="order_type_normal">Normal</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" formControlName="order_type" name="order_type"
+              id="order_type_banking" value="banking" (change)="changeReceivingCurrency($event)">
+            <label class="form-check-label" for="order_type_banking">Bank</label>
+          </div>
+        </ion-item>
+        <ion-item *ngIf="showOrderTypeDetails">
+          <ion-textarea formControlName="order_type_details" placeholder="Bank Details">
+          </ion-textarea>
+        </ion-item>
 
         <div class="amountfield">
           <div class="amountfieldinner">
@@ -179,6 +200,9 @@
         <h6>Receivable Amount: <span>{{ (validationsForm.get('receiving_currency').value).toUpperCase() }}
             {{ validationsForm.get('receivable_amount').value }}</span></h6>
       </div>
+
+
+
       <div class="forminner">
         <h3>RECIPIENT DETAILS</h3>
         <!-- <input type="text" placeholder="Full Name *" class="form-control" formControlName="recipient_name"> -->

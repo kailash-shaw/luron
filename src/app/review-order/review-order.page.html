@@ -6,13 +6,18 @@
     <form>
       <div class="forminner recive">
         <h3>SENDER DETAILS</h3>
-        <div class="revierinner"><strong>Full Name</strong> : {{ agentList.sender_name }}</div>
-        <div class="revierinner"><strong>Contact Number</strong> : {{ agentList.sender_contact_no }}</div>
-        <div class="revierinner"><strong>Commission Percentage</strong> : {{ agentList.commission_percentage }} %</div>
-        <div class="revierinner"><strong>Sending Amount</strong> : {{ (agentList.sending_currency).toUpperCase() }}
+        <div class="revierinner"><strong>Full Name</strong>: {{ agentList.sender_name }}</div>
+        <div class="revierinner"><strong>Contact Number</strong>: {{ agentList.sender_contact_no }}</div>
+        <div class="revierinner"><strong>Commission Percentage</strong> : {{ agentList.commission_percentage }}%</div>
+        <div class="revierinner"><strong>Sending Amount</strong>: {{ (agentList.sending_currency).toUpperCase() }}
           {{ agentList.price_to_send }}</div>
-        <div class="revierinner"><strong>Receivable Amount</strong> :{{ (agentList.receiving_currency).toUpperCase()}}
+        <div class="revierinner"><strong>Receivable Amount</strong>: {{ (agentList.receiving_currency).toUpperCase()}}
           {{ agentList.receivable_amount }}</div>
+        <div class="revierinner"><strong>Transfer Type</strong>: {{ (agentList.order_type).toUpperCase()}}
+        </div>
+        <div class="revierinner" *ngIf="agentList.order_type==='banking'"><strong>Bank Details: </strong>
+          {{ (agentList.order_type_details)}}
+        </div>
 
       </div>
       <div class="forminner recive">
