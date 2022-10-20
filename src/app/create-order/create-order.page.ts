@@ -401,14 +401,43 @@ export class CreateOrderPage implements OnInit {
         } );
         this.$USD_rate=( this.$USD_rate[0].value );
       } else {
-        this.$USD_rate=this.setting.filter( ( k ) => {
-          if ( k.key=='ZIM/ZAM_USD_Rate' ) {
-            return k.value;
-          };
 
-        } );
+        if ( $sending_country_sname==='RSA'&&( $reciving_country_sname==='ZW'||$reciving_country_sname==='ZM' ) ) {
 
-        this.$USD_rate=( this.$USD_rate[0].value );
+          if ( $sending_currency=='zar'&&$reciving_currency=='usd' ) {
+            this.$USD_rate=this.setting.filter( ( k ) => {
+              if ( k.key=='SA_USD_Rate' ) {
+                return k.value;
+              };
+
+            } );
+
+            this.$USD_rate=( this.$USD_rate[0].value );
+          } else {
+            this.$USD_rate=this.setting.filter( ( k ) => {
+              if ( k.key=='ZIM/ZAM_USD_Rate' ) {
+                return k.value;
+              };
+
+            } );
+
+            this.$USD_rate=( this.$USD_rate[0].value );
+          }
+
+
+        } else {
+
+          this.$USD_rate=this.setting.filter( ( k ) => {
+            if ( k.key=='ZIM/ZAM_USD_Rate' ) {
+              return k.value;
+            };
+
+          } );
+
+          this.$USD_rate=( this.$USD_rate[0].value );
+        }
+
+
 
       }
       // this.$recipient_amount=$sending_amount-$commission_amount;
