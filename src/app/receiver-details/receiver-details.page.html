@@ -35,6 +35,11 @@
         </div>
         <div class="amountreceive">Amount Receivable: <span>{{ orderDetail.receiving_currency|uppercase }}
             {{ orderDetail.price_to_send }}</span> </div>
+        <div class="amountreceive">Transaction Type: <span>{{ orderDetail.order_type|uppercase }}
+          </span> </div>
+        <div class="amountreceive" *ngIf="orderDetail.order_type==='banking'">Bank Detail:
+          <span>{{ orderDetail.order_type_details }}
+          </span> </div>
         <div class="amountreceive">Branch Name: <span> {{ branchName }}</span> </div>
         <div class="amountreceive">Agent Name: <span> {{ agentName }}</span> </div>
         <!-- <div class="amountreceive">Agent Name :<span> {{ orderDetail.agent.id }}</span> </div> -->

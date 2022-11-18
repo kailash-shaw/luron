@@ -13,7 +13,7 @@
           {{ agentList.price_to_send }}</div>
         <div class="revierinner"><strong>Receivable Amount</strong>: {{ (agentList.receiving_currency).toUpperCase()}}
           {{ agentList.receivable_amount }}</div>
-        <div class="revierinner"><strong>Transfer Type</strong>: {{ (agentList.order_type).toUpperCase()}}
+        <div class="revierinner"><strong>Transaction Type</strong>: {{ (agentList.order_type).toUpperCase()}}
         </div>
         <div class="revierinner" *ngIf="agentList.order_type==='banking'"><strong>Bank Details: </strong>
           {{ (agentList.order_type_details)}}
